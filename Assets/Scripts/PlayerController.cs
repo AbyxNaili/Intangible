@@ -10,10 +10,12 @@ public class PlayerController : MonoBehaviour
 
 
     [SerializeField] private float jumpForce = 5f;
-    [SerializeField] private float groundDistance = 1.1f; // Size of cylinder is 2 from the center
+    [SerializeField] private float groundDistance = 1.1f; // Size of cylinder is 2 from the center, half a cylinder is 1.
     [SerializeField] private LayerMask groundMask;      // what to count as a 'floor'
 
     [SerializeField] private ScriptableRendererFeature phasingFeature;
+
+    [SerializeField] private float distanceToTrigger = 3.0f;
 
 
     void Start()
@@ -45,6 +47,20 @@ public class PlayerController : MonoBehaviour
         {
             Jump();
         }
+
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            //cast a ray and try to collide with a lever in distance
+            Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
+            if (Physics.Raycast(ray, out RaycastHit hit, distanceToTrigger))
+            {
+                TriggerSwitch lever = hit.collider.GetComponentInParent<TriggerSwitch>();
+                if (lever != null)
+                {
+                    lever.Toggle();
+                }
+            }
+        }
     }
 
     void FixedUpdate()
@@ -69,7 +85,7 @@ public class PlayerController : MonoBehaviour
 
     bool IsGrounded()
     {
-        //shoot ray down and check if the ground is close enough
+        //shoot ray down and check if the ground is close enough to avoid double jump
         return Physics.Raycast(transform.position, Vector3.down, groundDistance, groundMask);
     }
 

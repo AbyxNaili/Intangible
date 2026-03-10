@@ -1,40 +1,27 @@
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
+using System.Collections;
 
 public class TriggerSwitch : MonoBehaviour
 {
     [Header("Settings")]
     [SerializeField] private string phasableLayerName = "Phasable";
     [SerializeField] private string unphasableLayerName = "Unphasable";
-    [SerializeField] private float distanceToTrigger = 3.0f;
     [Header("Targets")]
     [SerializeField] private GameObject[] targets;
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            TryInteract();
-        }
-    }
+    private Animator anim;
+    private bool isToggled = false;
 
-    void TryInteract()
+    private void Awake()
     {
-        // Shoot ray from the center of the screen
-        Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-        RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit, distanceToTrigger))
-        {
-            // Check if the object we hit has the TriggerSwitch script
-            if (hit.collider.TryGetComponent(out TriggerSwitch lever))
-            {
-                lever.Toggle();
-                // Trigger animation of level/button here
-            }
-        }
+        anim = GetComponent<Animator>();
     }
-    private void Toggle()
+    public void Toggle()
     {
+        isToggled = !isToggled;
+        anim.SetTrigger("doToggle");
+        anim.SetBool("is_closed", !isToggled);
         int phasableLayer = LayerMask.NameToLayer(phasableLayerName);
         int unphasableLayer = LayerMask.NameToLayer(unphasableLayerName);
 
