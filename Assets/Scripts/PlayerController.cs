@@ -59,6 +59,12 @@ public class PlayerController : MonoBehaviour
                 {
                     lever.Toggle();
                 }
+                //good debugging
+                //else
+                //{                    
+                //    string parentName = hit.collider.transform.parent != null ? hit.collider.transform.parent.name : "No Parent";
+                //    Debug.Log($"Hit: {hit.collider.name} | Parent: {parentName}");
+                //}
             }
         }
     }
