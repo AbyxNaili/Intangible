@@ -100,4 +100,12 @@ public class PlayerController : MonoBehaviour
         myRigidbody.linearVelocity = new Vector3(myRigidbody.linearVelocity.x, 0, myRigidbody.linearVelocity.z);
         myRigidbody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
     }
+
+    private void OnCollisionEnter(Collision other)
+    {
+        if(other.gameObject.CompareTag("Laser"))
+        {
+            GetComponent<PlayerRespawn>().Respawn();            
+        }
+    }
 }

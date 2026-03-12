@@ -29,7 +29,7 @@ public class PlayerRespawn : MonoBehaviour
         Debug.Log("Checkpoint Updated!");
     }
 
-    private void Respawn()
+    public void Respawn()
     {
         transform.position = currentCheckpoint;
         if (rb != null)
