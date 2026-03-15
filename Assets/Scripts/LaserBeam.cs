@@ -1,21 +1,23 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LaserBeam : MonoBehaviour
 {
     [Header("Settings")]
+    public Transform beamVisualChild;
     public float beamWidth = 0.2f;
     public float maxRange = 50f;
     private CapsuleCollider beamTrigger;
-
-        private void Start()
+    
+    private void Start()
     {
-        beamTrigger = GetComponent<CapsuleCollider>();
+        beamTrigger = beamVisualChild.GetComponent<CapsuleCollider>();
     }
 
     void Update()
     {
         //Assumption - local 'y' axis points to the 'walls'
-        //cast ray forward and backwards and shift the object to be exactly in between
+        //cast ray forward and backwards from the parent object.
         RaycastHit hitForward;
         float distForward = maxRange;
         if (Physics.Raycast(transform.position, transform.up, out hitForward, maxRange))
@@ -29,12 +31,13 @@ public class LaserBeam : MonoBehaviour
         float totalLength = distForward + distBackward;
 
         float centerOffset = (distForward - distBackward) / 2f;
-        transform.position += transform.up * centerOffset;
-        
-        // scale transform to fit the wall
-        transform.localScale = new Vector3(beamWidth, totalLength / 2f, beamWidth);
 
-        //reset collider to base values 
+        // shift the child to the center of the walls and scale him to fit the gap
+        beamVisualChild.localPosition = new Vector3(0, centerOffset, 0);
+
+        //adjust collider
+        beamVisualChild.localScale = new Vector3(beamWidth, totalLength / 2f, beamWidth);
+        
         beamTrigger.center = Vector3.zero;
         beamTrigger.height = 2f;
         beamTrigger.radius = 0.5f;

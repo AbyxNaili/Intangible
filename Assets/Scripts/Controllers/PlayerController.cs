@@ -30,14 +30,14 @@ public class PlayerController : MonoBehaviour
         int pLayer = LayerMask.NameToLayer("Player");
         int phLayer = LayerMask.NameToLayer("Phasable");
 
-        if (Input.GetMouseButtonDown(1))
+        if (Input.GetMouseButtonDown(1)) //triggger phasing
         {
             Physics.IgnoreLayerCollision(pLayer, phLayer, true); //disable collision between player and Phasable walls only.
             phasingFeature.SetActive(true);
 
         }
 
-        if (Input.GetMouseButtonUp(1))
+        if (Input.GetMouseButtonUp(1)) //disable phasing
         {
             Physics.IgnoreLayerCollision(pLayer, phLayer, false);
             phasingFeature.SetActive(false);
