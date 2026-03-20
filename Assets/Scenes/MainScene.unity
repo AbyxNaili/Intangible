@@ -1593,7 +1593,7 @@ GameObject:
   - component: {fileID: 777497049}
   - component: {fileID: 777497048}
   - component: {fileID: 777497047}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: floor (4)
   m_TagString: Wall
   m_Icon: {fileID: 0}

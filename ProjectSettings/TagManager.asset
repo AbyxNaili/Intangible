@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Wall
   - Laser
+  - CinemachineTarget
   layers:
   - Default
   - TransparentFX
@@ -16,7 +17,7 @@ TagManager:
   - Player
   - Phasable
   - Unphasable
-  - 
+  - Interactable
   - 
   - 
   - 
