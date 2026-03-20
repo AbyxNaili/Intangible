@@ -17,6 +17,8 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private float distanceToTrigger = 3.0f;
 
+    public bool isPhasing = false;
+
 
     void Start()
     {
@@ -34,6 +36,7 @@ public class PlayerController : MonoBehaviour
         {
             Physics.IgnoreLayerCollision(pLayer, phLayer, true); //disable collision between player and Phasable walls only.
             phasingFeature.SetActive(true);
+            isPhasing=true;
 
         }
 
@@ -41,6 +44,7 @@ public class PlayerController : MonoBehaviour
         {
             Physics.IgnoreLayerCollision(pLayer, phLayer, false);
             phasingFeature.SetActive(false);
+            isPhasing=false;
         }
 
         if (Input.GetKeyDown(KeyCode.Space) && IsGrounded())

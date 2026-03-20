@@ -5,3 +5,9 @@ Modeled a lever and animated it, created a script to change phasable walls to un
 Fixed Normals on lever model, fixed animation from world to local space.
 Introduced the checkpoint mechanic (if player falls off the map).
 Made a script for 'adjustable' laser size
+
+
+20.3 :
+Ivan - ~3 hours
+Modeled the doors, painted them, animated them.
+Created a simple color-phasing puzzle
