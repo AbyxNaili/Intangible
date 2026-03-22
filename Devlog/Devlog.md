@@ -8,7 +8,8 @@ Made a script for 'adjustable' laser size
 
 
 20.3 - 22.3 :
-Ivan - ~5 hours
+Ivan - ~7 hours
 Modeled the doors, painted them, animated them.
+Modeled a door frame, painted wall texture, painted ceiling texture.
 Created a simple color-phasing puzzle.
-Modeled a door frame, painted wall textures.
+
