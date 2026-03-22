@@ -7,7 +7,8 @@ Introduced the checkpoint mechanic (if player falls off the map).
 Made a script for 'adjustable' laser size
 
 
-20.3 :
-Ivan - ~3 hours
+20.3 - 22.3 :
+Ivan - ~5 hours
 Modeled the doors, painted them, animated them.
-Created a simple color-phasing puzzle
+Created a simple color-phasing puzzle.
+Modeled a door frame, painted wall textures.
