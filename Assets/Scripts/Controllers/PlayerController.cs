@@ -54,11 +54,11 @@ public class PlayerController : MonoBehaviour
             Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
             if (Physics.Raycast(ray, out RaycastHit hit, distanceToTrigger))
             {
-                TriggerSwitch lever = hit.collider.GetComponentInParent<TriggerSwitch>();
-                if (lever != null)
-                {
-                    lever.Toggle();
-                }
+               // TriggerSwitch lever = hit.collider.GetComponentInParent<TriggerSwitch>();
+                //if (lever != null)
+                //{
+                    //lever.Toggle();
+               // }
                 //good debugging
                 //else
                 //{                    

@@ -1,52 +1,78 @@
-using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
-using System.Collections;
 
-public class TriggerSwitch : MonoBehaviour
+public class TriggerSwitchInteractable : Interactable
 {
-    [Header("Settings")]
+    [Header("Switch Settings")]
     [SerializeField] private string phasableLayerName = "Phasable";
     [SerializeField] private string unphasableLayerName = "Unphasable";
+
+    [Header("References")]
+    [SerializeField] private Animator anim;
+
     [Header("Targets")]
     [SerializeField] private GameObject[] targets;
 
-    private Animator anim;
     private bool isToggled = false;
+    private int phasableLayer;
+    private int unphasableLayer;
 
-    private void Awake()
+    protected void Awake()
     {
-        anim = GetComponent<Animator>();
+
+        phasableLayer = LayerMask.NameToLayer(phasableLayerName);
+        unphasableLayer = LayerMask.NameToLayer(unphasableLayerName);
+
+        if (phasableLayer == -1)
+            Debug.LogError($"Layer '{phasableLayerName}' does not exist!", this);
+
+        if (unphasableLayer == -1)
+            Debug.LogError($"Layer '{unphasableLayerName}' does not exist!", this);
     }
-    public void Toggle()
+
+    protected override void OnInteract()
     {
         isToggled = !isToggled;
-        anim.SetTrigger("doToggle");
-        anim.SetBool("is_closed", !isToggled);
-        int phasableLayer = LayerMask.NameToLayer(phasableLayerName);
-        int unphasableLayer = LayerMask.NameToLayer(unphasableLayerName);
+
+        if (anim != null)
+        {
+            anim.SetTrigger("doToggle");
+            anim.SetBool("is_closed", !isToggled);
+        }
 
         foreach (GameObject obj in targets)
         {
             if (obj == null) continue;
 
-            if (obj.CompareTag("Laser")) // switch lasers on and off
+            if (obj.CompareTag("Laser"))
             {
-                if (obj.activeSelf)
-                    obj.SetActive(false);
-                else
-                    obj.SetActive(true);
+                obj.SetActive(!obj.activeSelf);
             }
-            else if (obj.CompareTag("Wall")) // switch phasable to unphasable or vice verca.
+            else
             {
-                if (obj.layer == phasableLayer)
-                {
-                    obj.layer = unphasableLayer;
-                }
-                else if (obj.layer == unphasableLayer)
-                {
-                    obj.layer = phasableLayer;
-                }
+                ToggleLayerRecursive(obj);
             }
+        }
+    }
+
+    private void ToggleLayerRecursive(GameObject obj)
+    {
+        if (obj.layer == phasableLayer)
+        {
+            SetLayerRecursively(obj, unphasableLayer);
+        }
+        else if (obj.layer == unphasableLayer)
+        {
+            SetLayerRecursively(obj, phasableLayer);
+        }
+    }
+
+    private void SetLayerRecursively(GameObject obj, int newLayer)
+    {
+        obj.layer = newLayer;
+
+        foreach (Transform child in obj.transform)
+        {
+            SetLayerRecursively(child.gameObject, newLayer);
         }
     }
 }

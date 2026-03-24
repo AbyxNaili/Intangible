@@ -31,38 +31,15 @@ public class PlayerInteractor : MonoBehaviour
     void TryInteract()
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
-        RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, interactRange, interactLayer))
+        if (Physics.Raycast(ray, out RaycastHit hit, interactRange, interactLayer))
         {
-            Interactable target = hit.collider.GetComponent<Interactable>();
+            Interactable target = hit.collider.GetComponentInParent<Interactable>();
 
             if (target != null)
             {
                 target.Interact();
-
-
-                StartCoroutine(TeleportRoutine());
             }
-        }
-    }
-
-
-
-    IEnumerator TeleportRoutine()
-    {
-        yield return new WaitForSeconds(teleportDelay);
-
-        if (_characterController != null)
-        {
-            _characterController.enabled = false;
-        }
-
-        transform.position = new Vector3(0, 0, 0);
-
-        if (_characterController != null)
-        {
-            _characterController.enabled = true;
         }
     }
 }
