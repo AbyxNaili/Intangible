@@ -3,6 +3,7 @@ using UnityEngine;
 public class DoorController : MonoBehaviour
 {
     private Animator anim;
+    private bool canBeOpened = false;
 
     void Start()
     {
@@ -12,7 +13,7 @@ public class DoorController : MonoBehaviour
     //When player gets close
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && canBeOpened)
         {
             anim.SetBool("IsOpen", true);
         }
@@ -25,5 +26,10 @@ public class DoorController : MonoBehaviour
         {
             anim.SetBool("IsOpen", false);
         }
+    }
+
+    public void UnlockDoor()
+    {
+        canBeOpened = true;
     }
 }

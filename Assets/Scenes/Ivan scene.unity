@@ -500,6 +500,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 5
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 8
   jumpForce: 5
   groundDistance: 1.5
   groundMask:
@@ -2986,6 +2989,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 832646906}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &836054897 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5591104034949679270, guid: 165c01b6478f43b498a7915d5a9b668a, type: 3}
+  m_PrefabInstance: {fileID: 2012870117}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d40ec2045e9ff649baac8c2575ab54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorController
 --- !u!1 &886299727
 GameObject:
   m_ObjectHideFlags: 0
@@ -4555,11 +4569,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 116660578429183489, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -25.75
+      value: -28.814
       objectReference: {fileID: 0}
     - target: {fileID: 116660578429183489, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.0590441
+      value: 1.932
       objectReference: {fileID: 0}
     - target: {fileID: 116660578429183489, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4597,7 +4611,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Numpad
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 1736309271979790309, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6846652633827888788, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
+      propertyPath: escapeDoor
+      value: 
+      objectReference: {fileID: 836054897}
+    m_RemovedComponents:
+    - {fileID: 6533676650359335131, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -4626,6 +4649,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 493280885231781585, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1083523264167329009, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}

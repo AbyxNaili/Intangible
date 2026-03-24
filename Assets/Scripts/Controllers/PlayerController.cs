@@ -4,6 +4,7 @@ using UnityEngine.Rendering.Universal;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private LayerMask interactableLayer;
 
     private Collider myCollider;
     private Rigidbody myRigidbody;
@@ -36,7 +37,7 @@ public class PlayerController : MonoBehaviour
         {
             Physics.IgnoreLayerCollision(pLayer, phLayer, true); //disable collision between player and Phasable walls only.
             phasingFeature.SetActive(true);
-            isPhasing=true;
+            isPhasing = true;
 
         }
 
@@ -44,7 +45,7 @@ public class PlayerController : MonoBehaviour
         {
             Physics.IgnoreLayerCollision(pLayer, phLayer, false);
             phasingFeature.SetActive(false);
-            isPhasing=false;
+            isPhasing = false;
         }
 
         if (Input.GetKeyDown(KeyCode.Space) && IsGrounded())
@@ -56,12 +57,19 @@ public class PlayerController : MonoBehaviour
         {
             //cast a ray and try to collide with a lever in distance
             Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-            if (Physics.Raycast(ray, out RaycastHit hit, distanceToTrigger))
+            if (Physics.Raycast(ray, out RaycastHit hit, distanceToTrigger, interactableLayer)) //look for interactable layer
             {
                 TriggerSwitch lever = hit.collider.GetComponentInParent<TriggerSwitch>();
                 if (lever != null)
                 {
                     lever.Toggle();
+                    return;
+                }
+
+                NumpadButton button = hit.collider.GetComponent<NumpadButton>();
+                if (button != null)
+                {
+                    button.Press(); 
                 }
                 //good debugging
                 //else
@@ -107,9 +115,9 @@ public class PlayerController : MonoBehaviour
 
     private void OnCollisionEnter(Collision other)
     {
-        if(other.gameObject.CompareTag("Laser"))
+        if (other.gameObject.CompareTag("Laser"))
         {
-            GetComponent<PlayerRespawn>().Respawn();            
+            GetComponent<PlayerRespawn>().Respawn();
         }
     }
 }
