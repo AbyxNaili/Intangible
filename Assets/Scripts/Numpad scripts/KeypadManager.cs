@@ -55,7 +55,7 @@ public class KeypadManager : MonoBehaviour
 
     private void UpdateDisplay()
     {
-        displayText.text= inputCode;
+        displayText.text = inputCode;
     }
 
     private IEnumerator SuccessAnimation()
@@ -94,7 +94,7 @@ public class KeypadManager : MonoBehaviour
         displayText.color = Color.red;
 
 
-        displayText.fontMaterial.SetColor(ShaderUtilities.ID_GlowColor, Color.red);        
+        displayText.fontMaterial.SetColor(ShaderUtilities.ID_GlowColor, Color.red);
 
         // Blink Red
         for (int i = 0; i < 4; i++)

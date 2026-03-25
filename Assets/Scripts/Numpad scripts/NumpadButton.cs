@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NumpadButton : MonoBehaviour
+public class NumpadButton : Interactable
 {
     [SerializeField] private string value;
     private KeypadManager manager;
@@ -8,12 +8,24 @@ public class NumpadButton : MonoBehaviour
     private void Start()
     {
         manager = GetComponentInParent<KeypadManager>();
+
+        if (manager == null)
+        {
+            Debug.LogError("NumpadButton could not find KeypadManager!", this);
+        }
     }
 
-    public void Press()
+    protected override void OnInteract()
     {
-        if (value == "Enter") manager.Enter();
-        else if (value == "Clear") manager.Clear();
-        else manager.AddNumber(value);
+        if (manager == null) return;
+
+        if (value == "Enter")
+            manager.Enter();
+        else if (value == "Clear")
+            manager.Clear();
+        else
+        {
+            manager.AddNumber(value);
+        }
     }
 }
