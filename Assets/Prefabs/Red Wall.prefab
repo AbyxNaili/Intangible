@@ -61,6 +61,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8857197829241573408, guid: ff81de5187a9dba42ae48f1bc6ca6737, type: 3}
+      propertyPath: wallLayer
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 8857197829241573408, guid: ff81de5187a9dba42ae48f1bc6ca6737, type: 3}
       propertyPath: allowedSide
       value: 1
       objectReference: {fileID: 0}

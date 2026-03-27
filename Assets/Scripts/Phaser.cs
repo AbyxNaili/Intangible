@@ -308,7 +308,7 @@ public class Phaser : MonoBehaviour
             float downSpeed = CurrentStationaryDownSpeed;
             Vector3 down = Vector3.down * downSpeed * Time.deltaTime;
             characterController.Move(down);
-            characterController.Move(down + new Vector3(0, 0, 0.001f * Time.deltaTime)); // wake up command, something to do with jittering.
+            //characterController.Move(down + new Vector3(0, 0, 0.001f * Time.deltaTime)); // wake up command, something to do with jittering.
         }
     }
 
@@ -470,7 +470,7 @@ public class Phaser : MonoBehaviour
     {
         float duration = 0.25f; // How long the "Blast" lasts
         float timer = 0f;
-        Physics.IgnoreLayerCollision(gameObject.layer, 12, true);
+        //Physics.IgnoreLayerCollision(gameObject.layer, 12, true);
 
         while (timer < duration)
         {
@@ -479,7 +479,7 @@ public class Phaser : MonoBehaviour
             timer += Time.deltaTime;
             yield return null;
         }
-        Physics.IgnoreLayerCollision(gameObject.layer, 12, false);
+        //Physics.IgnoreLayerCollision(gameObject.layer, 12, false);
     }
 
 }

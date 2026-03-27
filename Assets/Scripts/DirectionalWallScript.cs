@@ -6,6 +6,7 @@ public class DirectionalWallScript : MonoBehaviour
 
     [SerializeField] private PhaseDirection allowedSide;
     [SerializeField] private BoxCollider solidMeshCollider;
+    [SerializeField] private int wallLayer = 10;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,11 +32,13 @@ public class DirectionalWallScript : MonoBehaviour
         bool correctSide = (allowedSide == PhaseDirection.Above && isAbove) ||
                            (allowedSide == PhaseDirection.Below && !isAbove) || allowedSide==PhaseDirection.Both;
         bool shouldGhost = phaser.IsPhasing && correctSide;
-        solidMeshCollider.enabled = !shouldGhost;
+        //solidMeshCollider.enabled = !shouldGhost;
+        Physics.IgnoreLayerCollision(9, wallLayer, shouldGhost);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        solidMeshCollider.enabled = true;
+        //solidMeshCollider.enabled = true;
+        Physics.IgnoreLayerCollision(9, wallLayer, true);
     }
 }
