@@ -18,9 +18,9 @@ TagManager:
   - Phasable
   - Unphasable
   - Interactable
-  - 
-  - 
-  - 
+  - BlueWall
+  - RedWall
+  - PurpleWall
   - 
   - 
   - 

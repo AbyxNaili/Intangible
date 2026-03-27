@@ -8,6 +8,9 @@ public class Phaser : MonoBehaviour
 {
     [Header("Visual Phasing")]
     [SerializeField] private ScriptableRendererFeature phasingFeature;
+    [SerializeField] private ScriptableRendererFeature redMaterialPhasingFeature;
+    [SerializeField] private ScriptableRendererFeature blueMaterialPhasingFeature;
+    [SerializeField] private ScriptableRendererFeature purpleMaterialPhasingFeature;
 
     [Header("Phasing Settings")]
     [Tooltip("Layer index of the 'Phasing' layer (player will be switched to this while phasing).")]
@@ -82,8 +85,7 @@ public class Phaser : MonoBehaviour
 
     public float CurrentPhasingSpeedMultiplier => isUnsticking ? (phasingSpeedMultiplier * unstickSpeedMultiplier) : phasingSpeedMultiplier;
 
-    public float CurrentStationaryDownSpeed => isUnsticking ? (stationaryDownSpeed * unstickSpeedMultiplier) : stationaryDownSpeed;
-
+    public float CurrentStationaryDownSpeed => isUnsticking ? (stationaryDownSpeed * unstickSpeedMultiplier) : stationaryDownSpeed;    
 
     private void Awake()
     {
@@ -94,8 +96,7 @@ public class Phaser : MonoBehaviour
 
         starterInputs = GetComponent<StarterAssetsInputs>();
 
-        if (phasingFeature != null)
-            phasingFeature.SetActive(false);
+        TriggerPhasingOverlays(false);
 
         if (phasingLayer >= 0 && phasingLayer <= 31)
         {
@@ -236,8 +237,7 @@ public class Phaser : MonoBehaviour
         EnsureCollisionsWithUnphaseable();
         isPhasing = true;
 
-        if (phasingFeature != null)
-            phasingFeature.SetActive(true);
+        TriggerPhasingOverlays(true);
 
         //if (postFX != null) postFX.SetPhasing(true);
     }
@@ -308,6 +308,7 @@ public class Phaser : MonoBehaviour
             float downSpeed = CurrentStationaryDownSpeed;
             Vector3 down = Vector3.down * downSpeed * Time.deltaTime;
             characterController.Move(down);
+            characterController.Move(down + new Vector3(0, 0, 0.001f * Time.deltaTime)); // wake up command, something to do with jittering.
         }
     }
 
@@ -387,8 +388,7 @@ public class Phaser : MonoBehaviour
         gameObject.layer = savedLayer;
         isPhasing = false;
 
-        if (phasingFeature != null)
-            phasingFeature.SetActive(false);
+        TriggerPhasingOverlays(false);
 
         //if (postFX != null) postFX.SetPhasing(false);
     }
@@ -445,6 +445,41 @@ public class Phaser : MonoBehaviour
                                              // make sure collisions are NOT ignored between phasing layer and this layer
             Physics.IgnoreLayerCollision(phasingLayer, i, false);
         }
+    }
+
+    void TriggerPhasingOverlays(bool status)
+    {
+        if(phasingFeature!=null)
+            phasingFeature.SetActive(status);
+        if(redMaterialPhasingFeature!=null)
+            redMaterialPhasingFeature.SetActive(status);
+        if(blueMaterialPhasingFeature != null)
+            blueMaterialPhasingFeature .SetActive(status);
+        if (purpleMaterialPhasingFeature != null)
+            purpleMaterialPhasingFeature.SetActive(status);
+    }
+
+    public void LaunchPlayer(Vector3 direction, float speed)
+    {
+        // We use a Coroutine or a simple velocity override
+        // If you are using StarterAssets, we can simply apply a burst of movement
+        StopCoroutine("EjectionRoutine");
+        StartCoroutine(EjectionRoutine(direction, speed));
+    }
+    private IEnumerator EjectionRoutine(Vector3 dir, float speed)
+    {
+        float duration = 0.25f; // How long the "Blast" lasts
+        float timer = 0f;
+        Physics.IgnoreLayerCollision(gameObject.layer, 12, true);
+
+        while (timer < duration)
+        {
+            // Move the player at the high speed
+            characterController.Move(dir * speed * Time.deltaTime);
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        Physics.IgnoreLayerCollision(gameObject.layer, 12, false);
     }
 
 }
