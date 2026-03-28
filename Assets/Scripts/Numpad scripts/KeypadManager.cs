@@ -39,6 +39,7 @@ public class KeypadManager : MonoBehaviour
 
         if (inputCode == correctCode)
         {
+            escapeDoor.UnlockDoor();
             StartCoroutine(SuccessAnimation());
         }
         else
@@ -83,7 +84,7 @@ public class KeypadManager : MonoBehaviour
 
         displayText.color = Color.green;
         displayText.fontMaterial.SetColor(ShaderUtilities.ID_GlowColor, Color.green);
-        escapeDoor.UnlockDoor();
+        
         this.enabled = false; // disable script since we no longer have use of it        
     }
 
