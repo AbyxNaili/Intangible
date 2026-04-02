@@ -17,7 +17,7 @@ Created a simple color-phasing puzzle.
 Implemented materials.
 
 
-# Azra - 15 hrs
+# Azra - 17 hrs
 ### 16.3 - 19.3. - 3 hrs
 - Level 1 greybox
 - Level 1 first room mechanic implementation
@@ -37,3 +37,8 @@ Implemented materials.
 ### 26.3 - 1 hrs
 - Starting room base
 - Build with the Level 1 implemented
+
+### 1.4 - 2.4 - 2 hrs
+- Added map for the maze puzzle in Level 1
+- Fixed posters and texture artifacts on walls
+- Adjusted player scale
