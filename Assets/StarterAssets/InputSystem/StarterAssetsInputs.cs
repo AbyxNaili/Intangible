@@ -16,6 +16,7 @@ namespace StarterAssets
         public bool dash;
         public bool crouch;
         public bool interact;
+        public bool shoot;
 
         [Header("Movement Settings")]
         public bool analogMovement;
@@ -145,6 +146,17 @@ namespace StarterAssets
                 //LevelUI.Instance.Pause();
             }
         }
+
+        public void OnShoot(InputValue value)
+        {
+            ShootInput(value.isPressed);
+        }
+
+        public void ShootInput(bool newShootState)
+        {
+            shoot = newShootState;
+        }
+
     }
 
 }
