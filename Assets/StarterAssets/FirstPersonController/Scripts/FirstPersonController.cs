@@ -66,7 +66,7 @@ namespace StarterAssets
         public GameObject ProjectilePrefab;
         public Transform SpawnPoint;
         public float ShootForce = 20f;
-
+        [SerializeField] private bool canShoot= false;
         // cinemachine
         private float _cinemachineTargetPitch;
 
@@ -376,7 +376,7 @@ namespace StarterAssets
 
         private void HandleShooting()
         {
-            if (_input.shoot)
+            if (_input.shoot && canShoot)
             {
                 GameObject bullet = Instantiate(ProjectilePrefab, SpawnPoint.position, SpawnPoint.rotation);
 
