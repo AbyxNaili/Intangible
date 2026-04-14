@@ -18,3 +18,7 @@ Implemented materials.
 3.4 - 4.4 :
 Ivan - Worked for 6 hours
 Modeled a gun, implemented the mechanics of shooting and changing material of a wall.
+
+13-14.4 :
+Ivan - Worked for 6 hours
+Added walls to my scene, changed walls and ceilings in level 1, made transition between the scenes, painted a window, scaled some things a bit.
