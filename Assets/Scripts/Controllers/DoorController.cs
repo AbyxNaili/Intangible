@@ -3,7 +3,7 @@ using UnityEngine;
 public class DoorController : MonoBehaviour
 {
     private Animator anim;
-    private bool canBeOpened = false;
+    [SerializeField] private bool canBeOpened = false;
 
     void Start()
     {
@@ -11,7 +11,7 @@ public class DoorController : MonoBehaviour
     }
 
     //When player gets close
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
         if (other.CompareTag("Player") && canBeOpened)
         {

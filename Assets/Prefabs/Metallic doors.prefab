@@ -203,7 +203,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 1.54, y: -0.42, z: 8.81}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.68, y: 0.69, z: 0.69}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7010484095339586131}
@@ -253,8 +253,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5.816085, y: 4.4, z: 4.9856534}
-  m_Center: {x: 0.7191434, y: 0.97, z: 0.5721733}
+  m_Size: {x: 5.816085, y: 4.4, z: 5.502546}
+  m_Center: {x: 0.7191435, y: 0.96999997, z: 0.13527524}
 --- !u!114 &5591104034949679270
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,6 +267,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d40ec2045e9ff649baac8c2575ab54a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorController
+  canBeOpened: 0
 --- !u!1001 &833197185925552734
 PrefabInstance:
   m_ObjectHideFlags: 0
