@@ -59,18 +59,18 @@ public class PlayerController : MonoBehaviour
             Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
             if (Physics.Raycast(ray, out RaycastHit hit, distanceToTrigger, interactableLayer)) //look for interactable layer
             {
-                TriggerSwitch lever = hit.collider.GetComponentInChildren<TriggerSwitch>();
-                if (lever != null)
-                {
-                    lever.Toggle();
-                    return;
-                }
+                //TriggerSwitch lever = hit.collider.GetComponentInChildren<TriggerSwitch>();
+                //if (lever != null)
+                //{
+                //    lever.Toggle();
+                //    return;
+                //}
 
-                NumpadButton button = hit.collider.GetComponent<NumpadButton>();
-                if (button != null)
-                {
-                    button.Press(); 
-                }
+                //NumpadButton button = hit.collider.GetComponent<NumpadButton>();
+                //if (button != null)
+                //{
+                //    button.Press(); 
+                //}
                 //good debugging
                 //else
                 //{                    

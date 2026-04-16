@@ -31,13 +31,12 @@ public class PlayerRespawn : MonoBehaviour
 
     public void Respawn()
     {
-        transform.position = currentCheckpoint;
-        if (rb != null)
-        {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-        }
+        CharacterController cc = GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = false;
 
+        transform.position = currentCheckpoint;
+
+        if (cc != null) cc.enabled = true;
         Debug.Log("Player Respawned.");
     }
 }

@@ -12,8 +12,11 @@ public class ColorChannelFilter : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
-            var player = other.GetComponent<PlayerController>();
-            if (player != null && player.isPhasing)
+
+            //var player = other.GetComponent<PlayerController>();
+            //if (player != null && player.isPhasing) //my version
+            var player = other.GetComponent<Phaser>();
+            if(player != null && player.IsPhasing)
             {                
                 Shader.SetGlobalColor(MaskProperty, maskColor); //apply mask based on this object's color
             }

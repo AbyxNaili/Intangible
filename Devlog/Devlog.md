@@ -8,11 +8,43 @@ Made a script for 'adjustable' laser size
 
 
 20.3 - 22.3 :
-Ivan - ~10 hours
+Ivan - ~13 hours
 Modeled the doors, painted them, animated them.
 Modeled a door frame, painted a texture for the frame & walls & floor.
 Modeled 2 types of ceilings and painted them.
 Modeled a numpad & painted it.
 Created a simple color-phasing puzzle.
+Implemented materials.
 
 
+# Azra - 17 hrs
+
+### 16.3 - 19.3. - 3 hrs
+
+* Level 1 greybox
+* Level 1 first room mechanic implementation
+
+### 22.3 - 23.3. - 3 hrs
+
+* Level 1 replaning + rebuilding
+
+### 24.3. - 2.5 hrs
+
+* Interaction system minor rework, so that everything is cohesive
+* Level 1 texturing
+
+### 25.3. - 5.5 hrs
+
+* Level 1 texturing
+* Posters (withing Level 1) designing and modeling
+* Level 1 testing
+
+### 26.3 - 1 hrs
+
+- Starting room base
+- Build with the Level 1 implemented
+
+### 1.4 - 2.4 - 2 hrs
+- Added map for the maze puzzle in Level 1
+- Fixed posters and texture artifacts on walls
+- Adjusted player scale

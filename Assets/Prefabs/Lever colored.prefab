@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8720286387321178661}
   - component: {fileID: 3681166586846396174}
-  m_Layer: 3
+  - component: {fileID: 6303785440350547539}
+  m_Layer: 9
   m_Name: Lever colored
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27,8 +28,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -35.37, y: 0.71, z: -0.44}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.37000042, y: 0.37000006, z: 0.37000006}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 96373255994746570}
   m_Father: {fileID: 0}
@@ -48,12 +49,35 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2058828, y: 1.1296626, z: 2.4636314}
-  m_Center: {x: 0.39705858, y: 0.41, z: 0}
+  m_Size: {x: 0.99433565, y: 2.3586545, z: 1.3185599}
+  m_Center: {x: -0.29422632, y: 0.15099272, z: -0.46972448}
+--- !u!114 &6303785440350547539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1367064361389639940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d27c71e08e14b7441b311ce24051ad19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TriggerSwitchInteractable
+  onInteract:
+    m_PersistentCalls:
+      m_Calls: []
+  onFirstInteract:
+    m_PersistentCalls:
+      m_Calls: []
+  phasableLayerName: Phasable
+  unphasableLayerName: Unphasable
+  anim: {fileID: 3039445811514066762}
+  targets:
+  - {fileID: 0}
 --- !u!1001 &494511446061170977
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76,31 +100,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.7071067
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 180
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_Name
@@ -108,11 +132,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 2879070364656932655, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -121,9 +145,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3039445811514066762}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5801679910446578678}
   m_SourcePrefab: {fileID: 100100000, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
 --- !u!4 &96373255994746570 stripped
 Transform:
@@ -157,18 +178,3 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &5801679910446578678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728934821364661360}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d27c71e08e14b7441b311ce24051ad19, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TriggerSwitch
-  phasableLayerName: Phasable
-  unphasableLayerName: Unphasable
-  targets: []

@@ -6,21 +6,23 @@ TagManager:
   tags:
   - Wall
   - Laser
+  - CinemachineTarget
+  - Projectile
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Interactable
+  - 
   - Water
   - UI
   - Player
   - Phasable
   - Unphasable
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Interactable
+  - BlueWall
+  - RedWall
+  - PurpleWall
+  - Projectile
   - 
   - 
   - 
