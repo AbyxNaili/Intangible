@@ -10,6 +10,7 @@ public class CompassLogic : MonoBehaviour
 
     private void Update()
     {
+        if (PauseManager.isPaused) return;
         if (_playerTransform == null)
         {
             Debug.Log("No player reference for the compass");

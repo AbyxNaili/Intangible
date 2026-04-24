@@ -27,3 +27,8 @@ Added walls to my scene, changed walls and ceilings in level 1, made transition 
 Ivan - Worked for 2 hours.
 Fixed window material visuals, added transparent glass to it, fixed issue with material wall overlay.
 Added compass to level 1
+
+24.4 :
+Ivan - Worked for 4 hours.
+Fixed minor issues with compass frame, z fighting and added colliders.
+Added main menu, pause menu and saving structure.
