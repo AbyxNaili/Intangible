@@ -16,7 +16,7 @@ public class CompassLogic : MonoBehaviour
             return;
         }
 
-        float playerYHeading = _playerTransform.eulerAngles.y;
+        float playerYHeading = _playerTransform.eulerAngles.y+90f;
 
         _newRotation.z = playerYHeading;
 
