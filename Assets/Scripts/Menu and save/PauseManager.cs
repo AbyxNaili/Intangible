@@ -5,6 +5,7 @@ public class PauseManager : MonoBehaviour
 {
     public static bool isPaused = false;
     public GameObject pauseMenuUI;
+    public Vector3 StoredPosition;
     private void Start()
     {
         pauseMenuUI.SetActive(false);
@@ -48,7 +49,7 @@ public class PauseManager : MonoBehaviour
     }
 
     public void SaveAndExit()
-    {        
+    {   
         SaveCurrentState();
         Time.timeScale = 1f;
         SceneManager.LoadScene("Main Menu");
@@ -59,13 +60,17 @@ public class PauseManager : MonoBehaviour
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
-            PlayerPrefs.SetString("SavedScene", SceneManager.GetActiveScene().name);
-            PlayerPrefs.SetFloat("PlayerX", player.transform.position.x);
-            PlayerPrefs.SetFloat("PlayerY", player.transform.position.y);
-            PlayerPrefs.SetFloat("PlayerZ", player.transform.position.z);
-            PlayerPrefs.SetInt("HasSaveData", 1);
-            PlayerPrefs.Save();
-            Debug.Log("Game Saved via Pause Menu");
+            if(player.TryGetComponent(out PlayerRespawn respawnScript))
+            {
+                Vector3 storedPos = respawnScript.GetCurrentCheckpoint();
+                PlayerPrefs.SetString("SavedScene", SceneManager.GetActiveScene().name);
+                PlayerPrefs.SetFloat("PlayerX", storedPos.x);
+                PlayerPrefs.SetFloat("PlayerY", storedPos.y);
+                PlayerPrefs.SetFloat("PlayerZ", storedPos.z);
+                PlayerPrefs.SetInt("HasSaveData", 1);
+                PlayerPrefs.Save();
+                Debug.Log("Game Saved via Pause Menu");
+            }
         }
     }
 }

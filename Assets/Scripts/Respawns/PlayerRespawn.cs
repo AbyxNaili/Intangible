@@ -39,4 +39,9 @@ public class PlayerRespawn : MonoBehaviour
         if (cc != null) cc.enabled = true;
         Debug.Log("Player Respawned.");
     }
+
+    public Vector3 GetCurrentCheckpoint()
+    {
+        return currentCheckpoint;
+    }
 }
