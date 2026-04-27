@@ -132,6 +132,7 @@ namespace StarterAssets
 
         private void Update()
         {
+            if (PauseManager.isPaused) return;
             JumpAndGravity();
             GroundedCheck();
             Move();

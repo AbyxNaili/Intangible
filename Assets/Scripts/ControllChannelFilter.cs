@@ -7,6 +7,10 @@ public class ColorChannelFilter : MonoBehaviour
 
     private static readonly int MaskProperty = Shader.PropertyToID("_ChannelMask");
 
+    private void Awake()
+    {
+        ResetMask();
+    }
     private void OnTriggerStay(Collider other)
     {
 

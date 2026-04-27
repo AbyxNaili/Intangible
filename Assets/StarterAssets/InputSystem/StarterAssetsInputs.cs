@@ -28,11 +28,21 @@ namespace StarterAssets
 #if ENABLE_INPUT_SYSTEM
         public void OnMove(InputValue value)
         {
+            if (PauseManager.isPaused)
+            {
+                LookInput(Vector2.zero);
+                return;
+            }
             MoveInput(value.Get<Vector2>());
         }
 
         public void OnLook(InputValue value)
         {
+            if (PauseManager.isPaused)
+            {
+                LookInput(Vector2.zero);
+                return;
+            }
             if (cursorInputForLook)
             {
                 LookInput(value.Get<Vector2>());
