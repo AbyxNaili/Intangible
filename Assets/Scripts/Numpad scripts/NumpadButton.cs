@@ -5,6 +5,16 @@ public class NumpadButton : Interactable
     [SerializeField] private string value;
     private KeypadManager manager;
 
+    public GameObject myOutline;
+
+    public void EnableOutline()
+    {
+        if (myOutline != null) myOutline.SetActive(true);
+    }
+    public void DisableOutline()
+    {
+        if (myOutline != null) myOutline.SetActive(false);
+    }
     private void Start()
     {
         manager = GetComponentInParent<KeypadManager>();

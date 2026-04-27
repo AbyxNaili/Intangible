@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 8720286387321178661}
   - component: {fileID: 3681166586846396174}
   - component: {fileID: 6303785440350547539}
-  m_Layer: 9
+  - component: {fileID: 4110041758223036463}
+  m_Layer: 14
   m_Name: Lever colored
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -78,6 +79,24 @@ MonoBehaviour:
   anim: {fileID: 3039445811514066762}
   targets:
   - {fileID: 0}
+--- !u!114 &4110041758223036463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1367064361389639940}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 0, g: 1, b: 1, a: 1}
+  outlineWidth: 6
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &494511446061170977
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -126,17 +145,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ffb8ee7843d44414088317f0ba96cc04, type: 2}
     - target: {fileID: 919132149155446097, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_Name
       value: lever with mats
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_Layer
-      value: 9
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 2879070364656932655, guid: a33d22fd80bc75b4faddc9e6ab2814a6, type: 3}
       propertyPath: m_Layer
-      value: 9
+      value: 14
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
