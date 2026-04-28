@@ -11,11 +11,16 @@ public class LevelInitializer : MonoBehaviour
         // otherwise, load the default position
         if (PlayerPrefs.GetInt("HasSaveData", 0) == 1 && thisSceneName == PlayerPrefs.GetString("SavedScene")) 
         {
+            CharacterController cc = player.GetComponent<CharacterController>();
+            if (cc != null) cc.enabled = false;
+
             float x = PlayerPrefs.GetFloat("PlayerX");
             float y = PlayerPrefs.GetFloat("PlayerY");
             float z = PlayerPrefs.GetFloat("PlayerZ");
 
             player.transform.position = new Vector3(x, y, z);
+
+            if (cc != null) cc.enabled = true;
         }
     }
 }

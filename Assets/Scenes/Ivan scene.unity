@@ -11206,9 +11206,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRayCasterForOutline
   interactDistance: 3
-  interactableLayer:
-    serializedVersion: 2
-    m_Bits: 512
 --- !u!1 &1076899190
 GameObject:
   m_ObjectHideFlags: 0
@@ -21567,10 +21564,10 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1299122237}
-  - {fileID: 1568013626}
   - {fileID: 708998373}
   - {fileID: 268207804}
   - {fileID: 748329066}
+  - {fileID: 1568013626}
   - {fileID: 1137672691}
   - {fileID: 95361063}
   - {fileID: 1553875347}
