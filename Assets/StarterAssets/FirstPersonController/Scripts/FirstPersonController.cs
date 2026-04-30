@@ -85,10 +85,12 @@ namespace StarterAssets
         private PlayerInput _playerInput;
 #endif
         private CharacterController _controller;
-        private StarterAssetsInputs _input;
+        private StarterAssetsInputs _input;        
         private GameObject _mainCamera;
 
         private Phaser _phaser;
+
+        PlayerRespawn pR;
 
         private const float _threshold = 0.01f;
 
@@ -117,10 +119,11 @@ namespace StarterAssets
         {
             _controller = GetComponent<CharacterController>();
             _input = GetComponent<StarterAssetsInputs>();
-            _phaser = GetComponent<Phaser>();
-
+            _phaser = GetComponent<Phaser>();            
 #if ENABLE_INPUT_SYSTEM
             _playerInput = GetComponent<PlayerInput>();
+            pR = GetComponent<PlayerRespawn>();
+
 #else
 			Debug.LogError( "Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
 #endif
@@ -138,6 +141,12 @@ namespace StarterAssets
             Move();
             HandleShooting();
             AdjustCrosshair();
+            if (_input.suicide)
+            {
+                
+                pR.Respawn();
+                _input.SuicideInput(false);
+            }
         }
 
         private void LateUpdate()

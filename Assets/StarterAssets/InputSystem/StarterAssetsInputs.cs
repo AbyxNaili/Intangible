@@ -17,6 +17,7 @@ namespace StarterAssets
         public bool crouch;
         public bool interact;
         public bool shoot;
+        public bool suicide;
 
         [Header("Movement Settings")]
         public bool analogMovement;
@@ -167,6 +168,14 @@ namespace StarterAssets
             shoot = newShootState;
         }
 
+        public void OnSuicide(InputValue value)
+        {
+            SuicideInput(value.isPressed);
+        }        
+        public void SuicideInput(bool newSuicideState)
+        {
+            suicide = newSuicideState;
+        }
     }
 
 }

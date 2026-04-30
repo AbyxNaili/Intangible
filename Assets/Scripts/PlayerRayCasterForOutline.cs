@@ -56,7 +56,7 @@ public class PlayerRayCasterForOutline : MonoBehaviour
             return;
         }
         obj.layer = triggerLayer;
-        obj.transform.GetChild(0).gameObject.layer = triggerLayer;
+        SetLayerAllChildren(obj, triggerLayer);
     }
 
     void ClearOutline()
@@ -72,8 +72,8 @@ public class PlayerRayCasterForOutline : MonoBehaviour
         else //lever, reset to 'outline' layer
         {
             lastHoveredObject.layer = outlineLayer;
-            if (transform.childCount > 0)
-                lastHoveredObject.transform.GetChild(0).gameObject.layer = outlineLayer;            
+            SetLayerAllChildren(lastHoveredObject, outlineLayer);
+
         }
         lastHoveredObject = null;
     }
@@ -85,4 +85,16 @@ public class PlayerRayCasterForOutline : MonoBehaviour
         }
         return false;
     }
+
+    void SetLayerAllChildren(GameObject root, int newLayer)
+    {
+        root.layer = newLayer;
+
+        foreach (Transform child in root.transform)
+        {
+            // The function calls itself for every child it finds
+            SetLayerAllChildren(child.gameObject, newLayer);
+        }
+    }
+    
 }
