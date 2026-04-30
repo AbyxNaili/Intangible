@@ -19,14 +19,18 @@ public class PromptsScript : MonoBehaviour
     }
 
     IEnumerator ShowAndHideRoutine()
-    {        
+    {
+        BoxCollider b = GetComponent<BoxCollider>();
+        if (b != null)
+            b.enabled = false;
         yield return StartCoroutine(Fade(0, 1));
         
         yield return new WaitForSeconds(displayDuration);
         
         yield return StartCoroutine(Fade(1, 0));
-
+        
         this.enabled = false;
+
     }
 
     IEnumerator Fade(float startAlpha, float targetAlpha)

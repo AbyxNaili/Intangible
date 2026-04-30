@@ -53,7 +53,7 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _width: 0.05
+    - _width: 0.09
     - _z_offset: 0
     m_Colors:
     - _Color: {r: 0, g: 1, b: 1, a: 1}

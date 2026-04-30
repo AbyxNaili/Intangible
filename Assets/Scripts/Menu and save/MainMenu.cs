@@ -5,7 +5,9 @@ using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
     public Button continueButton;
+    [SerializeField] private GameObject mainMenu;
     [SerializeField] private string startSceneName = "";
+    [SerializeField] private GameObject precautionScreen;
     void Start()
     {
         if (PlayerPrefs.GetInt("HasSaveData", 0) == 0)
@@ -14,6 +16,15 @@ public class MainMenu : MonoBehaviour
         }
     }
 
+    public void PrecautionNewGame() //checks if a 'continue' button is active
+    {
+        if (continueButton.gameObject.activeSelf)
+        {
+            ShowMakeSureScreen();
+        }
+        else
+            NewGame();
+    }
     public void NewGame()
     {
         PlayerPrefs.DeleteKey("HasSaveData");        
@@ -37,5 +48,18 @@ public class MainMenu : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
+    }
+    
+    public void ShowMakeSureScreen()
+    {
+        precautionScreen.SetActive(true);
+        mainMenu.SetActive(false);
+        
+    }
+
+    public void ShowMainMenu()
+    {
+        precautionScreen.SetActive(false);
+        mainMenu.SetActive(true);
     }
 }
