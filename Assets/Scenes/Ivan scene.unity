@@ -12665,7 +12665,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5038575886460243589, guid: eb96c2ec69e417948a87c3ab657a3789, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5661867035823923506, guid: eb96c2ec69e417948a87c3ab657a3789, type: 3}
       propertyPath: m_SizeDelta.x
@@ -12673,7 +12673,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5661867035823923506, guid: eb96c2ec69e417948a87c3ab657a3789, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 351.558
+      value: -142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
