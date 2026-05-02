@@ -70,8 +70,7 @@ public class KeypadManager : MonoBehaviour
             displayText.text += c;
             yield return new WaitForSeconds(0.1f);
         }
-
-        // 2. Blink
+        
         for (int i = 0; i < 3; i++)
         {
             displayText.color = Color.green;
