@@ -12,7 +12,11 @@ public class PlayerRespawn : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        currentCheckpoint = transform.position;
+        if (currentCheckpoint == Vector3.zero)
+        {
+            currentCheckpoint = transform.position;
+        }
+
     }
 
     void Update()

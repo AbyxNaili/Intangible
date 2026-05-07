@@ -29,6 +29,7 @@ Fixed window material visuals, added transparent glass to it, fixed issue with m
 Added compass to level 1
 
 24.4 :
-Ivan - Worked for 8 hours.
+Ivan - Worked for 10 hours.
 Fixed minor issues with compass frame, z fighting and added colliders.
 Added main menu, pause menu and saving structure.
+Fixed more Z-fighting and discovered walls without colliders, added lever and numpad button outlines.

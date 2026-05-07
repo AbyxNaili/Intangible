@@ -30,6 +30,9 @@ public class DoorController : MonoBehaviour
 
     public void UnlockDoor()
     {
-        canBeOpened = true;
+        anim.SetBool("IsOpen", true);
+        //canBeOpened = true;
+        this.enabled = false;
+        GetComponent<Collider>().enabled = false;
     }
 }

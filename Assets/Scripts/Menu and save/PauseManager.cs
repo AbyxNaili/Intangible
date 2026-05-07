@@ -49,7 +49,7 @@ public class PauseManager : MonoBehaviour
     }
 
     public void SaveAndExit()
-    {   
+    {
         SaveCurrentState();
         Time.timeScale = 1f;
         SceneManager.LoadScene("Main Menu");
@@ -60,7 +60,7 @@ public class PauseManager : MonoBehaviour
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
-            if(player.TryGetComponent(out PlayerRespawn respawnScript))
+            if (player.TryGetComponent(out PlayerRespawn respawnScript))
             {
                 Vector3 storedPos = respawnScript.GetCurrentCheckpoint();
                 PlayerPrefs.SetString("SavedScene", SceneManager.GetActiveScene().name);
