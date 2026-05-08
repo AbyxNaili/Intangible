@@ -17,9 +17,14 @@ public class LevelInitializer : MonoBehaviour
             float x = PlayerPrefs.GetFloat("PlayerX");
             float y = PlayerPrefs.GetFloat("PlayerY");
             float z = PlayerPrefs.GetFloat("PlayerZ");
+            Vector3 savedPos = new Vector3(x, y, z);
 
-            player.transform.position = new Vector3(x, y, z);
+            player.transform.position = savedPos;
 
+            if (player.TryGetComponent(out PlayerRespawn respawnScript))
+            {
+                respawnScript.SetNewCheckpoint(savedPos);                
+            }
             if (cc != null) cc.enabled = true;
         }
     }
