@@ -91,6 +91,7 @@ namespace StarterAssets
         private Phaser _phaser;
 
         PlayerRespawn pR;
+        private CheatManager _cheatManager;
 
         private const float _threshold = 0.01f;
 
@@ -123,7 +124,7 @@ namespace StarterAssets
 #if ENABLE_INPUT_SYSTEM
             _playerInput = GetComponent<PlayerInput>();
             pR = GetComponent<PlayerRespawn>();
-
+            _cheatManager = GetComponent<CheatManager>();
 #else
 			Debug.LogError( "Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
 #endif
@@ -146,6 +147,10 @@ namespace StarterAssets
                 
                 pR.Respawn();
                 _input.SuicideInput(false);
+            }
+            if (_input.MapPosterCheat)
+            {
+                _cheatManager.ToggleMapIcons();               
             }
         }
 

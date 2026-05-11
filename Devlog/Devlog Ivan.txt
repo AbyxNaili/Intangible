@@ -33,3 +33,9 @@ Ivan - Worked for 10 hours.
 Fixed minor issues with compass frame, z fighting and added colliders.
 Added main menu, pause menu and saving structure.
 Fixed more Z-fighting and discovered walls without colliders, added lever and numpad button outlines.
+
+8.5 :
+Ivan - 5 hours.
+Fixed Z-fighting in level 1, reflections in my scene, removed blue overlay on the player, fixed issue where camera clips through the levers.
+Fixed issue with saving / loading again.
+Introduced cheat for showing all map poster icons.

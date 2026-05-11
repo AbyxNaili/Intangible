@@ -1,3 +1,4 @@
+using StarterAssets;
 using UnityEngine;
 
 public class PlayerRayCasterForOutline : MonoBehaviour
@@ -27,7 +28,11 @@ public class PlayerRayCasterForOutline : MonoBehaviour
         if (Physics.Raycast(ray, out hit, interactDistance))
         {
             GameObject currentHit = hit.collider.gameObject;
-    
+            FirstPersonController fpc = currentHit.GetComponent<FirstPersonController>();
+            if (fpc != null)
+            {
+                return;
+            }
             if (currentHit.layer == outlineLayer || currentHit.layer == triggerLayer || currentHit.layer == interactableLayer)
             {
                 if (currentHit != lastHoveredObject)

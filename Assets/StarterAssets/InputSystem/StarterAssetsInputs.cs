@@ -18,6 +18,7 @@ namespace StarterAssets
         public bool interact;
         public bool shoot;
         public bool suicide;
+        public bool MapPosterCheat;
 
         [Header("Movement Settings")]
         public bool analogMovement;
@@ -81,6 +82,11 @@ namespace StarterAssets
         public void OnPause(InputValue value)
         {
             Pause(value.isPressed);
+        }
+
+        public void OnMapPosterCheat(InputValue value)
+        {
+            MapPosterCheatInput(value.isPressed);
         }
 
 #endif
@@ -175,6 +181,11 @@ namespace StarterAssets
         public void SuicideInput(bool newSuicideState)
         {
             suicide = newSuicideState;
+        }
+
+        public void MapPosterCheatInput(bool newState)
+        {
+            MapPosterCheat = newState;
         }
     }
 
