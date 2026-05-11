@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class ToggleObjects : Interactable
+public class ToggleObject : Interactable
 {
     [Header("References")]
     [SerializeField] private Animator anim;
@@ -14,12 +14,12 @@ public class ToggleObjects : Interactable
     [SerializeField] private float revertDelay = 3.0f;
 
     private bool isToggled = false;
-    private bool[] initialStates; // Ovdje pamtimo kako je bilo na samom
+    private bool[] initialStates;
     private Coroutine revertCoroutine;
 
-    private void Awake()
+    protected void Awake()
     {
-        if (targets != null)
+        if (targets != null && targets.Length > 0)
         {
             initialStates = new bool[targets.Length];
             for (int i = 0; i < targets.Length; i++)
@@ -34,7 +34,7 @@ public class ToggleObjects : Interactable
 
     protected override void OnInteract()
     {
-        ToggleLogic();
+        PerformToggle();
 
         if (autoRevert)
         {
@@ -42,12 +42,11 @@ public class ToggleObjects : Interactable
             {
                 StopCoroutine(revertCoroutine);
             }
-
             revertCoroutine = StartCoroutine(RevertAfterDelay());
         }
     }
 
-    private void ToggleLogic()
+    private void PerformToggle()
     {
         isToggled = !isToggled;
 
@@ -59,10 +58,9 @@ public class ToggleObjects : Interactable
 
         foreach (GameObject obj in targets)
         {
-            if (obj != null)
-            {
-                obj.SetActive(!obj.activeSelf);
-            }
+            if (obj == null) continue;
+
+            obj.SetActive(!obj.activeSelf);
         }
     }
 
@@ -75,10 +73,10 @@ public class ToggleObjects : Interactable
         if (anim != null)
         {
             anim.SetTrigger("doToggle");
-            anim.SetBool("is_closed", true); 
+            anim.SetBool("is_closed", true);
         }
 
-        for (int i = 0; i < targets.Length; i++)
+            for (int i = 0; i < targets.Length; i++)
         {
             if (targets[i] != null)
             {
