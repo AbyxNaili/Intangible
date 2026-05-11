@@ -17,7 +17,7 @@ Created a simple color-phasing puzzle.
 Implemented materials.
 
 
-# Azra - 17 hrs
+# Azra - 31 hrs
 
 ### 16.3 - 19.3. - 3 hrs
 * Level 1 greybox
@@ -47,3 +47,10 @@ Implemented materials.
 ### 15.4 - 1 hrs
  - Fixed missaligned walls and reflection probes
  - Added bed, toilet and sink model to the starting room
+
+ ### 23.4. - 11.5 - 14 hrs
+ - Level 2 building + texturing + testing
+ - Small mechanics tweaking
+ - Toggle lever logic implementation
+
+
