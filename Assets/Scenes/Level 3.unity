@@ -2457,7 +2457,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3884191114728661545, guid: 5f863bdb42915e64b8c81a6ef38b7c99, type: 3}
       propertyPath: ejectionSpeed
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3884191114728661545, guid: 5f863bdb42915e64b8c81a6ef38b7c99, type: 3}
       propertyPath: ejectionVector.y
