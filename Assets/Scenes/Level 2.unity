@@ -5713,7 +5713,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6815487537881052318, guid: 27cc680208a261849a1f2ad6ebb4597e, type: 3}
       propertyPath: tiling.x
-      value: 20
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6815487537881052318, guid: 27cc680208a261849a1f2ad6ebb4597e, type: 3}
       propertyPath: tiling.y
@@ -7834,7 +7834,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6675601336995688315, guid: cca7c04936ee3c34daca5f19f7bd328e, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.2974231
+      value: 1.7787672
       objectReference: {fileID: 0}
     - target: {fileID: 6675601336995688315, guid: cca7c04936ee3c34daca5f19f7bd328e, type: 3}
       propertyPath: m_LocalScale.z
@@ -7842,7 +7842,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6675601336995688315, guid: cca7c04936ee3c34daca5f19f7bd328e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.443
+      value: -1.159
       objectReference: {fileID: 0}
     - target: {fileID: 6675601336995688315, guid: cca7c04936ee3c34daca5f19f7bd328e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10571,7 +10571,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bdbd548310188d48a57066f39805b15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndividualTiling
-  tiling: {x: 20, y: 1}
+  tiling: {x: 5, y: 1}
   offset: {x: 0, y: 0.1}
 --- !u!1001 &459345469
 PrefabInstance:
@@ -19045,7 +19045,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6815487537881052318, guid: 27cc680208a261849a1f2ad6ebb4597e, type: 3}
       propertyPath: tiling.x
-      value: 20
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6815487537881052318, guid: 27cc680208a261849a1f2ad6ebb4597e, type: 3}
       propertyPath: tiling.y
@@ -22349,7 +22349,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bdbd548310188d48a57066f39805b15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndividualTiling
-  tiling: {x: 20, y: 1}
+  tiling: {x: 5, y: 1}
   offset: {x: 0, y: 0.1}
 --- !u!1001 &923802329
 PrefabInstance:
@@ -23006,7 +23006,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2047180904374155961, guid: cca7c04936ee3c34daca5f19f7bd328e, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.47164
+      value: 0.6466656
       objectReference: {fileID: 0}
     - target: {fileID: 2047180904374155961, guid: cca7c04936ee3c34daca5f19f7bd328e, type: 3}
       propertyPath: m_LocalScale.y
@@ -23026,7 +23026,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2047180904374155961, guid: cca7c04936ee3c34daca5f19f7bd328e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 54.98516
+      value: 54.7248
       objectReference: {fileID: 0}
     - target: {fileID: 2047180904374155961, guid: cca7c04936ee3c34daca5f19f7bd328e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -23968,6 +23968,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 948479627}
     m_Modifications:
+    - target: {fileID: 1270436541111699979, guid: 5f863bdb42915e64b8c81a6ef38b7c99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 02a3763f36f58184aa057c11d79a1594, type: 2}
     - target: {fileID: 2834634497820643459, guid: 5f863bdb42915e64b8c81a6ef38b7c99, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.397
@@ -26908,15 +26912,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9b2a8a866b0000740aeb1933b230a8e7, type: 3}
       propertyPath: m_LocalScale.z
-      value: 3.79512
+      value: 3.7871504
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9b2a8a866b0000740aeb1933b230a8e7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.44084
+      value: 4.4408
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9b2a8a866b0000740aeb1933b230a8e7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.387701
+      value: -2.3797
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9b2a8a866b0000740aeb1933b230a8e7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -27015,7 +27019,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bdbd548310188d48a57066f39805b15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndividualTiling
-  tiling: {x: 20, y: 1}
+  tiling: {x: 2, y: 1}
   offset: {x: 0, y: 0.1}
 --- !u!4 &1127183584 stripped
 Transform:
@@ -27060,7 +27064,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bdbd548310188d48a57066f39805b15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndividualTiling
-  tiling: {x: 20, y: 1}
+  tiling: {x: 2, y: 1}
   offset: {x: 0, y: 0.1}
 --- !u!43 &1133526979
 Mesh:
@@ -30853,7 +30857,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bdbd548310188d48a57066f39805b15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndividualTiling
-  tiling: {x: 20, y: 1}
+  tiling: {x: 2, y: 1}
   offset: {x: 0, y: 0.1}
 --- !u!1 &1298251104
 GameObject:
@@ -33508,7 +33512,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2132755972144620729, guid: 7f27560e41f445c47ad03cc9328d8dc3, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.8223313
+      value: 0.8152346
       objectReference: {fileID: 0}
     - target: {fileID: 2132755972144620729, guid: 7f27560e41f445c47ad03cc9328d8dc3, type: 3}
       propertyPath: m_LocalScale.y
@@ -33516,7 +33520,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2132755972144620729, guid: 7f27560e41f445c47ad03cc9328d8dc3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.461
+      value: 0.4539
       objectReference: {fileID: 0}
     - target: {fileID: 2132755972144620729, guid: 7f27560e41f445c47ad03cc9328d8dc3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -33528,7 +33532,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2301718944967329204, guid: 7f27560e41f445c47ad03cc9328d8dc3, type: 3}
       propertyPath: tiling.y
-      value: 1.57
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2403106963461135125, guid: 7f27560e41f445c47ad03cc9328d8dc3, type: 3}
       propertyPath: m_LocalScale.z
@@ -33608,7 +33612,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6295712511502594062, guid: 7f27560e41f445c47ad03cc9328d8dc3, type: 3}
       propertyPath: tiling.y
-      value: 1.57
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6685714321022188375, guid: 7f27560e41f445c47ad03cc9328d8dc3, type: 3}
       propertyPath: m_LocalScale.z
@@ -35326,7 +35330,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6815487537881052318, guid: 27cc680208a261849a1f2ad6ebb4597e, type: 3}
       propertyPath: tiling.x
-      value: 20
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6815487537881052318, guid: 27cc680208a261849a1f2ad6ebb4597e, type: 3}
       propertyPath: tiling.y
@@ -43306,6 +43310,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 948479627}
     m_Modifications:
+    - target: {fileID: 1270436541111699979, guid: 5f863bdb42915e64b8c81a6ef38b7c99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 02a3763f36f58184aa057c11d79a1594, type: 2}
     - target: {fileID: 2834634497820643459, guid: 5f863bdb42915e64b8c81a6ef38b7c99, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.397
@@ -47717,7 +47725,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bdbd548310188d48a57066f39805b15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndividualTiling
-  tiling: {x: 20, y: 1}
+  tiling: {x: 1, y: 1}
   offset: {x: 0, y: 0.1}
 --- !u!4 &2072306384 stripped
 Transform:
