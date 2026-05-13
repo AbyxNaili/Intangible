@@ -3939,7 +3939,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 150700871610131957, guid: 87862c62dd69f344285211521eae3a77, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 29.57
+      value: 28.07
       objectReference: {fileID: 0}
     - target: {fileID: 150700871610131957, guid: 87862c62dd69f344285211521eae3a77, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8510,6 +8510,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 11
       objectReference: {fileID: 0}
+    - target: {fileID: 7185386959406968817, guid: 5f863bdb42915e64b8c81a6ef38b7c99, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.696925
+      objectReference: {fileID: 0}
+    - target: {fileID: 7185386959406968817, guid: 5f863bdb42915e64b8c81a6ef38b7c99, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.09846
+      objectReference: {fileID: 0}
     - target: {fileID: 8390653931478819694, guid: 5f863bdb42915e64b8c81a6ef38b7c99, type: 3}
       propertyPath: m_Size.x
       value: 7.5
@@ -11195,7 +11203,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6815487537881052318, guid: 27cc680208a261849a1f2ad6ebb4597e, type: 3}
       propertyPath: tiling.x
-      value: 20
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6815487537881052318, guid: 27cc680208a261849a1f2ad6ebb4597e, type: 3}
       propertyPath: tiling.y
@@ -23346,7 +23354,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6815487537881052318, guid: 27cc680208a261849a1f2ad6ebb4597e, type: 3}
       propertyPath: tiling.x
-      value: 20
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6815487537881052318, guid: 27cc680208a261849a1f2ad6ebb4597e, type: 3}
       propertyPath: tiling.y
@@ -24986,7 +24994,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bdbd548310188d48a57066f39805b15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IndividualTiling
-  tiling: {x: 20, y: 1.07}
+  tiling: {x: 1, y: 1.07}
   offset: {x: 0, y: 0.235}
 --- !u!4 &1879326394 stripped
 Transform:
