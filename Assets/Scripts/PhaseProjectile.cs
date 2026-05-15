@@ -52,13 +52,13 @@ public class PhaseProjectile : MonoBehaviour
                     dirScript.wallLayer = 7;
                     Debug.Log("SUCCESS: Set to 7");
                     break;
-                case 10:
-                    dirScript.allowedSide = DirectionalWallScript.PhaseDirection.Above;
+                case 10: //blue
+                    dirScript.allowedSide = DirectionalWallScript.PhaseDirection.Below;
                     dirScript.wallLayer = 10;
                     Debug.Log("SUCCESS: Set to 10");
                     break;
-                case 11:
-                    dirScript.allowedSide = DirectionalWallScript.PhaseDirection.Below;
+                case 11: //red
+                    dirScript.allowedSide = DirectionalWallScript.PhaseDirection.Above;
                     dirScript.wallLayer = 11;
                     Debug.Log("SUCCESS: Set to 11");
                     break;

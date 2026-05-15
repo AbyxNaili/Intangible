@@ -67,6 +67,9 @@ namespace StarterAssets
         public Transform SpawnPoint;
         public float ShootForce = 20f;
         [SerializeField] private bool canShoot= false;
+
+        private DirectionalWallScript _currentGhostedWall;
+
         // cinemachine
         private float _cinemachineTargetPitch;
 
@@ -351,31 +354,40 @@ namespace StarterAssets
                 Debug.Log("Crosshair was not added");
                 return;
             }
+
+            if (_currentGhostedWall != null && _currentGhostedWall.IsGhosted)
+            {
+                return;
+            }
+            else
+            {
+
+                _currentGhostedWall = null;
+            }
             Ray ray = _mainCamera.GetComponent<Camera>().ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
 
             if (Physics.Raycast(ray, out RaycastHit hit, WallCheckDistance))
             {
-                if (hit.collider.CompareTag("Wall"))
-                {
-                    int hitLayer = hit.collider.gameObject.layer;
-                    if(wallConfig.HitPhasableOrMaterialWall(hitLayer)) //if hit phasable or material wall
-                    {
-                        // Make the crosshair pop and turn fully visible
-                        CrosshairImage.transform.localScale = Vector3.Lerp(CrosshairImage.transform.localScale, Vector3.one * crosshairScaleIncrease, Time.deltaTime * 10f);
+                int hitLayer = hit.collider.gameObject.layer;
 
-                        //change color appropriately
-                        Color targetColor = wallConfig.GetColorByLayer(hitLayer, defaultCrosshairColor);
-                        //Debug.Log("Changing crosshair color to " + targetColor);
-                        CrosshairImage.color = Color.Lerp(CrosshairImage.color, targetColor, Time.deltaTime * 10f);
-                    }
-                    else
+                if (hit.collider.CompareTag("Wall") && wallConfig.HitPhasableOrMaterialWall(hitLayer))
+                {
+                    CrosshairImage.transform.localScale = Vector3.Lerp(CrosshairImage.transform.localScale, Vector3.one * crosshairScaleIncrease, Time.deltaTime * 10f);
+
+                    Color targetColor = wallConfig.GetColorByLayer(hitLayer, defaultCrosshairColor);
+                    CrosshairImage.color = Color.Lerp(CrosshairImage.color, targetColor, Time.deltaTime * 10f);
+
+                    DirectionalWallScript wallScript = hit.collider.GetComponentInParent<DirectionalWallScript>();
+                    if (wallScript != null)
                     {
-                        // Shrink and fade the crosshair when looking at nothing/floor
-                        ResetCrosshair();
+                        _currentGhostedWall = wallScript;
                     }
-                }                
+                }
+                else
+                {
+                    ResetCrosshair();
+                }
             }
-            //precaution
             else
             {
                 ResetCrosshair();
