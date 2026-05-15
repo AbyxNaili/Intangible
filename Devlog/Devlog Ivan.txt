@@ -39,3 +39,7 @@ Ivan - 5 hours.
 Fixed Z-fighting in level 1, reflections in my scene, removed blue overlay on the player, fixed issue where camera clips through the levers.
 Fixed issue with saving / loading again.
 Introduced cheat for showing all map poster icons.
+
+16.5 : 
+Ivan - 4 hours.
+Adjusted FOV, Reworked Materials implementation, fixed bugs with crosshaircolor, adjusted levels 3 and 4 to work better.
