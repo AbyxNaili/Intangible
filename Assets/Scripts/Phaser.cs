@@ -57,10 +57,13 @@ public class Phaser : MonoBehaviour
     private float _dashEndTime = 0f;
     private float _lastDashTime = -10f;
     private bool _isDashing = false;
+    private float _originalGravityValue;
+    private bool _isCurrentlyEjecting = false;
 
     [Header("References")]
     public CharacterController characterController;
     public Transform cameraTransform;
+    [SerializeField] private FirstPersonController _fpsController;
     //public PhasingPostFX postFX;
 
     private StarterAssetsInputs starterInputs;
@@ -108,6 +111,11 @@ public class Phaser : MonoBehaviour
             }
             EnsureCollisionsWithUnphaseable();
         }
+    }
+
+    private void Start()
+    {
+        if (_fpsController == null) _fpsController = GetComponent<FirstPersonController>();
     }
 
     private void Update()
@@ -468,10 +476,22 @@ public class Phaser : MonoBehaviour
     }
     private IEnumerator EjectionRoutine(Vector3 dir, float speed)
     {
+        if (_fpsController == null) yield break;
+        if (!_isCurrentlyEjecting)
+        {
+            _originalGravityValue = _fpsController.Gravity;
+            _isCurrentlyEjecting = true;
+        }
         float duration = 0.25f; // How long the "Blast" lasts
         float timer = 0f;
         //Physics.IgnoreLayerCollision(gameObject.layer, 12, true);
-
+        float originalGravity = 0f;
+        if (_fpsController != null)
+        {
+            originalGravity = _fpsController.Gravity;
+            // Set gravity to a very low value or 0 to allow the "Launch" to work better
+            _fpsController.Gravity = -2.0f; // Standard is usually -15.0f
+        }
         while (timer < duration)
         {
             // Move the player at the high speed
@@ -479,6 +499,8 @@ public class Phaser : MonoBehaviour
             timer += Time.deltaTime;
             yield return null;
         }
+        _fpsController.Gravity = _originalGravityValue;
+        _isCurrentlyEjecting = false;        
         //Physics.IgnoreLayerCollision(gameObject.layer, 12, false);
     }
 

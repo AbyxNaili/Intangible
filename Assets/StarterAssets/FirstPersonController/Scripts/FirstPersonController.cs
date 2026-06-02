@@ -66,7 +66,9 @@ namespace StarterAssets
         public GameObject ProjectilePrefab;
         public Transform SpawnPoint;
         public float ShootForce = 20f;
-        [SerializeField] private bool canShoot = false;
+        [SerializeField] private bool canShoot= false;
+
+        private DirectionalWallScript _currentGhostedWall;
         // cinemachine
         private float _cinemachineTargetPitch;
 
@@ -351,28 +353,39 @@ namespace StarterAssets
                 Debug.Log("Crosshair was not added");
                 return;
             }
+
+            if (_currentGhostedWall != null && _currentGhostedWall.IsGhosted)
+            {
+                return;
+            }
+            else
+            {
+
+                _currentGhostedWall = null;
+            }
             Ray ray = _mainCamera.GetComponent<Camera>().ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
 
             if (Physics.Raycast(ray, out RaycastHit hit, WallCheckDistance))
             {
                 int hitLayer = hit.collider.gameObject.layer;
-                if (wallConfig.HitPhasableOrMaterialWall(hitLayer)) //if hit phasable or material wall
+                if (wallConfig.HitPhasableOrMaterialWall(hitLayer)) //hit.collider.CompareTag("Wall") condition can be added
                 {
-                    // Make the crosshair pop and turn fully visible
                     CrosshairImage.transform.localScale = Vector3.Lerp(CrosshairImage.transform.localScale, Vector3.one * crosshairScaleIncrease, Time.deltaTime * 10f);
 
-                    //change color appropriately
                     Color targetColor = wallConfig.GetColorByLayer(hitLayer, defaultCrosshairColor);
-                    //Debug.Log("Changing crosshair color to " + targetColor);
                     CrosshairImage.color = Color.Lerp(CrosshairImage.color, targetColor, Time.deltaTime * 10f);
+
+                    DirectionalWallScript wallScript = hit.collider.GetComponentInParent<DirectionalWallScript>();
+                    if (wallScript != null)
+                    {
+                        _currentGhostedWall = wallScript;
+                    }
                 }
                 else
                 {
-                    // Shrink and fade the crosshair when looking at nothing/floor
                     ResetCrosshair();
                 }
             }
-            //precaution
             else
             {
                 ResetCrosshair();
