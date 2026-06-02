@@ -52,21 +52,21 @@ namespace StarterAssets
         public float TopClamp = 90.0f;
         [Tooltip("How far in degrees can you move the camera down")]
         public float BottomClamp = -90.0f;
-        
+
         [Header("Crosshair color and scale modification")]
         [Tooltip("The UI Image for your crosshair")]
-        public UnityEngine.UI.Image CrosshairImage;        
+        public UnityEngine.UI.Image CrosshairImage;
         [Tooltip("Distance the raycast will check for walls")]
         public float WallCheckDistance = 100f;
         public WallCycleConfig wallConfig;
-        [SerializeField] private Color defaultCrosshairColor = Color.green;
+        [SerializeField] private Color defaultCrosshairColor = Color.white;
         [SerializeField] private float crosshairScaleIncrease = 1.3f;
 
         [Header("Phase Gun Settings")]
         public GameObject ProjectilePrefab;
         public Transform SpawnPoint;
         public float ShootForce = 20f;
-        [SerializeField] private bool canShoot= false;
+        [SerializeField] private bool canShoot = false;
         // cinemachine
         private float _cinemachineTargetPitch;
 
@@ -85,7 +85,7 @@ namespace StarterAssets
         private PlayerInput _playerInput;
 #endif
         private CharacterController _controller;
-        private StarterAssetsInputs _input;        
+        private StarterAssetsInputs _input;
         private GameObject _mainCamera;
 
         private Phaser _phaser;
@@ -120,7 +120,7 @@ namespace StarterAssets
         {
             _controller = GetComponent<CharacterController>();
             _input = GetComponent<StarterAssetsInputs>();
-            _phaser = GetComponent<Phaser>();            
+            _phaser = GetComponent<Phaser>();
 #if ENABLE_INPUT_SYSTEM
             _playerInput = GetComponent<PlayerInput>();
             pR = GetComponent<PlayerRespawn>();
@@ -144,13 +144,13 @@ namespace StarterAssets
             AdjustCrosshair();
             if (_input.suicide)
             {
-                
+
                 pR.Respawn();
                 _input.SuicideInput(false);
             }
             if (_input.MapPosterCheat)
             {
-                _cheatManager.ToggleMapIcons();               
+                _cheatManager.ToggleMapIcons();
             }
         }
 
@@ -355,25 +355,22 @@ namespace StarterAssets
 
             if (Physics.Raycast(ray, out RaycastHit hit, WallCheckDistance))
             {
-                if (hit.collider.CompareTag("Wall"))
+                int hitLayer = hit.collider.gameObject.layer;
+                if (wallConfig.HitPhasableOrMaterialWall(hitLayer)) //if hit phasable or material wall
                 {
-                    int hitLayer = hit.collider.gameObject.layer;
-                    if(wallConfig.HitPhasableOrMaterialWall(hitLayer)) //if hit phasable or material wall
-                    {
-                        // Make the crosshair pop and turn fully visible
-                        CrosshairImage.transform.localScale = Vector3.Lerp(CrosshairImage.transform.localScale, Vector3.one * crosshairScaleIncrease, Time.deltaTime * 10f);
+                    // Make the crosshair pop and turn fully visible
+                    CrosshairImage.transform.localScale = Vector3.Lerp(CrosshairImage.transform.localScale, Vector3.one * crosshairScaleIncrease, Time.deltaTime * 10f);
 
-                        //change color appropriately
-                        Color targetColor = wallConfig.GetColorByLayer(hitLayer, defaultCrosshairColor);
-                        //Debug.Log("Changing crosshair color to " + targetColor);
-                        CrosshairImage.color = Color.Lerp(CrosshairImage.color, targetColor, Time.deltaTime * 10f);
-                    }
-                    else
-                    {
-                        // Shrink and fade the crosshair when looking at nothing/floor
-                        ResetCrosshair();
-                    }
-                }                
+                    //change color appropriately
+                    Color targetColor = wallConfig.GetColorByLayer(hitLayer, defaultCrosshairColor);
+                    //Debug.Log("Changing crosshair color to " + targetColor);
+                    CrosshairImage.color = Color.Lerp(CrosshairImage.color, targetColor, Time.deltaTime * 10f);
+                }
+                else
+                {
+                    // Shrink and fade the crosshair when looking at nothing/floor
+                    ResetCrosshair();
+                }
             }
             //precaution
             else

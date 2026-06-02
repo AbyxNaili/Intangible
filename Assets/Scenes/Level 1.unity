@@ -4585,7 +4585,7 @@ GameObject:
   - component: {fileID: 125413629}
   - component: {fileID: 125413631}
   - component: {fileID: 125413630}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: RMB prompt collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11106,6 +11106,18 @@ PrefabInstance:
     - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: GroundLayers.m_Bits
       value: 7553
+      objectReference: {fileID: 0}
+    - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: defaultCrosshairColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: defaultCrosshairColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: defaultCrosshairColor.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: PhasingGroundLayers.m_Bits
@@ -21529,7 +21541,7 @@ GameObject:
   - component: {fileID: 571787901}
   - component: {fileID: 571787902}
   - component: {fileID: 571787903}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: E prompt collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47922,7 +47934,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 2100000, guid: 413c608234deedc44934bfddf1b75219, type: 2}
-  m_Color: {r: 0.167635, g: 0.9729441, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -52262,7 +52274,7 @@ GameObject:
   - component: {fileID: 1583504357}
   - component: {fileID: 1583504359}
   - component: {fileID: 1583504358}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Sprint Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
