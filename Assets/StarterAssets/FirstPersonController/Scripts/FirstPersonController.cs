@@ -370,7 +370,7 @@ namespace StarterAssets
             {
                 int hitLayer = hit.collider.gameObject.layer;
 
-                if (hit.collider.CompareTag("Wall") && wallConfig.HitPhasableOrMaterialWall(hitLayer))
+                if (wallConfig.HitPhasableOrMaterialWall(hitLayer)) //hit.collider.CompareTag("Wall") condition can be added
                 {
                     CrosshairImage.transform.localScale = Vector3.Lerp(CrosshairImage.transform.localScale, Vector3.one * crosshairScaleIncrease, Time.deltaTime * 10f);
 
