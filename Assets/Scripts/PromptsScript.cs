@@ -6,7 +6,6 @@ public class PromptsScript : MonoBehaviour
     public CanvasGroup promptCanvasGroup;
     public float fadeDuration = 0.5f;
     public float displayDuration = 3.0f;
-
     private bool hasShown = false;
 
     private void OnTriggerEnter(Collider other)
@@ -24,12 +23,11 @@ public class PromptsScript : MonoBehaviour
         if (b != null)
             b.enabled = false;
         yield return StartCoroutine(Fade(0, 1));
-        
         yield return new WaitForSeconds(displayDuration);
-        
         yield return StartCoroutine(Fade(1, 0));
-        
+
         this.enabled = false;
+        Destroy(this.gameObject);
 
     }
 

@@ -28856,6 +28856,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1312398855}
     m_Modifications:
+    - target: {fileID: 660960480904763990, guid: eb96c2ec69e417948a87c3ab657a3789, type: 3}
+      propertyPath: playerRespawnScript
+      value: 
+      objectReference: {fileID: 306505866}
     - target: {fileID: 971506586356145477, guid: eb96c2ec69e417948a87c3ab657a3789, type: 3}
       propertyPath: m_Name
       value: Pause system

@@ -6,6 +6,8 @@ public class PauseManager : MonoBehaviour
     public static bool isPaused = false;
     public GameObject pauseMenuUI;
     public Vector3 StoredPosition;
+
+    [SerializeField] private PlayerRespawn playerRespawnScript;
     private void Start()
     {
         pauseMenuUI.SetActive(false);
@@ -57,20 +59,20 @@ public class PauseManager : MonoBehaviour
 
     void SaveCurrentState()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null)
+        if (playerRespawnScript != null)
         {
-            if (player.TryGetComponent(out PlayerRespawn respawnScript))
-            {
-                Vector3 storedPos = respawnScript.GetCurrentCheckpoint();
-                PlayerPrefs.SetString("SavedScene", SceneManager.GetActiveScene().name);
-                PlayerPrefs.SetFloat("PlayerX", storedPos.x);
-                PlayerPrefs.SetFloat("PlayerY", storedPos.y);
-                PlayerPrefs.SetFloat("PlayerZ", storedPos.z);
-                PlayerPrefs.SetInt("HasSaveData", 1);
-                PlayerPrefs.Save();
-                Debug.Log("Game Saved via Pause Menu");
-            }
+            Vector3 storedPos = playerRespawnScript.GetCurrentCheckpoint();
+            PlayerPrefs.SetString("SavedScene", SceneManager.GetActiveScene().name);
+            PlayerPrefs.SetFloat("PlayerX", storedPos.x);
+            PlayerPrefs.SetFloat("PlayerY", storedPos.y);
+            PlayerPrefs.SetFloat("PlayerZ", storedPos.z);
+            PlayerPrefs.SetInt("HasSaveData", 1);
+            PlayerPrefs.Save();
+            Debug.Log("Game Saved via Pause Menu");
+        }
+        else
+        {
+            Debug.LogError("Save Failed: Player Respawn Script reference is missing in this scene!");
         }
     }
 }

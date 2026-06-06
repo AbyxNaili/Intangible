@@ -8,11 +8,27 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private string startSceneName = "";
     [SerializeField] private GameObject precautionScreen;
-    void Start()
+
+    private void Awake()
     {
-        if (PlayerPrefs.GetInt("HasSaveData", 0) == 0)
+        RefreshContinueButton();
+    }
+    private void OnEnable()
+    {
+        RefreshContinueButton();
+    }
+
+    public void RefreshContinueButton()
+    {
+        if (continueButton != null)
         {
-            continueButton.gameObject.SetActive(false);
+            bool hasSave = PlayerPrefs.GetInt("HasSaveData", 0) == 1;
+            string savedScene = PlayerPrefs.GetString("SavedScene", "NONE");
+
+            // This will tell us EXACTLY what the build read from your computer's registry
+            Debug.Log($"[Save Check] HasSave: {hasSave} | SavedScene String: '{savedScene}'");
+
+            continueButton.gameObject.SetActive(hasSave);
         }
     }
 

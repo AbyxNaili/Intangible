@@ -15040,6 +15040,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 302551022}
     m_Modifications:
+    - target: {fileID: 660960480904763990, guid: eb96c2ec69e417948a87c3ab657a3789, type: 3}
+      propertyPath: playerRespawnScript
+      value: 
+      objectReference: {fileID: 1065592623}
     - target: {fileID: 971506586356145477, guid: eb96c2ec69e417948a87c3ab657a3789, type: 3}
       propertyPath: m_Name
       value: Pause system
@@ -16508,6 +16512,10 @@ PrefabInstance:
       propertyPath: escapeDoor
       value: 
       objectReference: {fileID: 1131664559}
+    - target: {fileID: 6846652633827888788, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 2137154597}
     - target: {fileID: 6846652633827888788, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
       propertyPath: underscoreDisplayText
       value: 
