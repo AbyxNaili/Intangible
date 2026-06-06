@@ -22605,6 +22605,10 @@ PrefabInstance:
       propertyPath: m_characterSpacing
       value: 29.7
       objectReference: {fileID: 0}
+    - target: {fileID: 1540562882195939089, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1629122786775647390, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
       propertyPath: m_Name
       value: Numpad
@@ -22617,6 +22621,10 @@ PrefabInstance:
       propertyPath: correctCode
       value: 4683
       objectReference: {fileID: 0}
+    - target: {fileID: 6846652633827888788, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 743349081}
     - target: {fileID: 6846652633827888788, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
       propertyPath: lengthOfCorrectCode
       value: 4
@@ -22672,6 +22680,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 4709815346634338361, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
+    - {fileID: 1540562882195939089, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
+    - {fileID: 5521115608646837408, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5959734209187178594, guid: 6ac533a25edc26649bf977e98ab5fe0d, type: 3}
