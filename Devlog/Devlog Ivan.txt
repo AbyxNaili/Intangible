@@ -43,3 +43,7 @@ Introduced cheat for showing all map poster icons.
 16.5 : 
 Ivan - 4 hours.
 Adjusted FOV, Reworked Materials implementation, fixed bugs with crosshaircolor, adjusted levels 3 and 4 to work better.
+
+31.5-7.6 :
+Ivan - 6 hours.
+Implemented all feedback, fixed minor issues with loading/saving in builds.
