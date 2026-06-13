@@ -17,7 +17,7 @@ Created a simple color-phasing puzzle.
 Implemented materials.
 
 
-# Azra - 37 hrs
+# Azra - 50 hrs
 
 ### 16.3 - 19.3. - 3 hrs
 * Level 1 greybox
@@ -55,6 +55,16 @@ Implemented materials.
 
  ### 12.5 - 13.5 - 5 hrs
 - Level 3 building + texturing
+
+### 8.6 - 13. 6 - 13 hrs
+- Levels 1-3 retoutches:
+    - lighting
+    - textures
+    - spacing
+    -inconsistencies
+- Added more props to Starting room
+- Fixed maps in maze part of Level 1 so they include the door
+- Added props/clutter to maze part of Level 1
 
 
 
