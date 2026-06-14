@@ -119,6 +119,9 @@ public class EndManager : MonoBehaviour
 
         yield return new WaitForSeconds(10f);
 
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         SceneManager.LoadScene(menuSceneName);
     }
 
