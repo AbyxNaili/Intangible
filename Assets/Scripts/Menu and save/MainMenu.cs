@@ -58,7 +58,7 @@ public class MainMenu : MonoBehaviour
         isNewGame = false;
         string sceneToLoad = PlayerPrefs.GetString("SavedScene");
         LockMouse();
-        BackgroundMusicManager.Instance.FadeToMix(0f, 0.01f, 0.1f, 0.1f, 2f);
+        BackgroundMusicManager.Instance.FadeToMix(0.15f, 0.02f, 0.08f, 0.1f, 4f);
         SceneManager.LoadScene(sceneToLoad);        
     }
     private void LockMouse()

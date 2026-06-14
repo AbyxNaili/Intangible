@@ -119,6 +119,11 @@ public class EndManager : MonoBehaviour
 
         yield return new WaitForSeconds(10f);
 
+        PlayerPrefs.DeleteKey("HasSaveData");
+        PlayerPrefs.DeleteKey("PlayerX");
+        PlayerPrefs.DeleteKey("PlayerY");
+        PlayerPrefs.DeleteKey("PlayerZ");
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
