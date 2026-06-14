@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
+    public static bool isNewGame = false;
+
     public Button continueButton;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private string startSceneName = "";
@@ -43,6 +45,7 @@ public class MainMenu : MonoBehaviour
     }
     public void NewGame()
     {
+        isNewGame = true;
         PlayerPrefs.DeleteKey("HasSaveData");        
         PlayerPrefs.DeleteKey("PlayerX");
         PlayerPrefs.DeleteKey("PlayerY");
@@ -52,8 +55,10 @@ public class MainMenu : MonoBehaviour
     }
     public void ContinueGame()
     {
+        isNewGame = false;
         string sceneToLoad = PlayerPrefs.GetString("SavedScene");
         LockMouse();
+        BackgroundMusicManager.Instance.FadeToMix(0f, 0.01f, 0.1f, 0.1f, 2f);
         SceneManager.LoadScene(sceneToLoad);        
     }
     private void LockMouse()
