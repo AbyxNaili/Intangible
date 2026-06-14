@@ -57,4 +57,16 @@ Implemented materials.
 - Level 3 building + texturing
 
 
+# Lilian - 28 hrs
 
+### 23.3. - 29. 3. - 8 hrs
+* Level 2 greybox
+
+### 6. 4. - 12. 4. - 8 hrs
+* Level 3 greybox
+
+### 22. 4. - 5. 5. - 8 hrs
+* Level 4 greybox (unused level)
+
+### 8. 6. - 14. 6. - 4 hrs
+* Level 4 implementation (unused level)
