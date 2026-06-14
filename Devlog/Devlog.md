@@ -1,75 +1,351 @@
-5.3 - 15.3 :
-Ivan - Worked for 7 hour.
-Made a phasing mechanic, Phasable walls are now see-through. 
-Modeled a lever and animated it, created a script to change phasable walls to unphasable and vice verca and also trigger/untrigger lasers.
-Fixed Normals on lever model, fixed animation from world to local space.
-Introduced the checkpoint mechanic (if player falls off the map).
-Made a script for 'adjustable' laser size
+# Week 1(2.3 – 8.3)
+
+## Ivan – 2 hrs
+
+Implemented phasing mechanic.
+Made phasable walls transparent.
+Began work on lever interaction.
+
+## Azra – 0 hrs
+
+### Plan for next week
+
+* Continue development of core mechanics.
+* Expand phasing gameplay.
+
+### Screenshot
+
+![Week 1](images/week1.png)
+
+---
+
+# Week 2 (9.3 – 15.3)
+
+## Ivan – 5 hrs
+
+* Implemented phasing mechanic.
+* Made phasable walls transparent.
+* Modeled and animated a lever.
+* Implemented lever logic for changing wall states and triggering lasers.
+* Fixed lever model normals and animation issues.
+* Added checkpoint system.
+* Added adjustable laser size functionality.
+
+### Plan for next week
+
+* Begin development of Level 1.
+* Continue implementing core mechanics.
+
+### Screenshot
+
+![Week 2](images/week2.png)
+
+---
+
+# Week 3 (16.3 – 22.3)
+
+## Ivan – 4 hrs
+
+* Started work on doors and environment assets.
+
+## Azra – 6 hrs
+
+* Created Level 1 greybox.
+* Implemented first room mechanic.
+* Replanned and rebuilt parts of Level 1.
+
+### Plan for next week
+
+* Continue Level 1 development and visual design.
+* Finish environment assets.
+
+### Screenshot
+
+![Week 3](images/week3.png)
+
+---
+
+# Week 4 (23.3 – 29.3)
+
+## Ivan – 9 hrs
+
+* Finished door modeling and animation.
+* Created door frame.
+* Created wall, floor and ceiling textures.
+* Modeled and textured numpad.
+* Implemented simple color-phasing puzzle.
+* Added material system.
+
+## Azra – 10 hrs
+
+* Reworked interaction system.
+* Textured Level 1.
+* Designed and modeled posters.
+* Tested Level 1.
+* Created starting room base.
+
+### Plan for next week
+
+* Add puzzle-related assets.
+* Continue Level 1 polish.
+
+### Screenshot
+
+![Week 4](images/week4.png)
+
+---
+
+# Week 5 (30.3 – 5.4)
+
+## Ivan – 6 hrs
+
+* Modeled gun.
+* Implemented shooting mechanic.
+* Implemented wall material changing mechanic.
+
+## Azra – 3 hrs
+
+* Added maze puzzle map.
+* Fixed poster placement.
+* Fixed wall texture artifacts.
+* Adjusted player scale.
+
+### Plan for next week
+
+* Integrate new mechanics into levels.
+* Continue visual improvements.
+
+### Screenshot
+
+![Week 5](images/week5.png)
+
+---
+
+# Week 6 (6.4 – 12.4)
+
+## Ivan – 0 hrs
+
+## Azra – 0 hrs
+
+### Plan for next week
+
+* Continue environment building.
+* Add more level content.
+
+### Screenshot
+
+![Week 6](images/week6.png)
+
+---
+
+# Week 7 (13.4 – 19.4)
+
+## Ivan – 8 hrs
+
+* Added walls and ceilings to Level 1.
+* Implemented scene transitions.
+* Painted window texture.
+* Adjusted object scaling.
+* Fixed window materials.
+* Added transparent glass.
+* Fixed wall overlay issues.
+* Added compass to Level 1.
+
+## Azra – 1 hr
+
+* Fixed misaligned walls.
+* Fixed reflection probes.
+* Added bed, toilet and sink to starting room.
+
+### Plan for next week
+
+* Begin Level 2 development.
+* Continue level polishing.
+
+### Screenshot
+
+![Week 7](images/week7.png)
+
+---
+
+# Week 8 (20.4 – 26.4)
+
+## Ivan – 10 hrs
+
+* Fixed compass issues.
+* Fixed z-fighting.
+* Added colliders.
+* Added main menu.
+* Added pause menu.
+* Implemented saving structure.
+* Added lever and numpad outlines.
+
+## Azra – 4 hrs
+
+* Started building Level 2.
+* Began Level 2 texturing and testing.
+* Implemented toggle lever logic.
+
+### Plan for next week
+
+* Continue Level 2 development.
+* Improve gameplay flow.
+
+### Screenshot
+
+![Week 8](images/week8.png)
+
+---
+
+# Week 9 (27.4 – 3.5)
+
+## Ivan – 0 hrs
+
+## Azra – 10 hrs
+
+* Continued Level 2 building.
+* Continued texturing and testing.
+* Refined gameplay mechanics.
+* Improved level progression.
+
+### Plan for next week
+
+* Finalize Level 2.
+* Begin Level 3.
+
+### Screenshot
+
+![Week 9](images/week9.png)
+
+---
+
+# Week 10 (4.5 – 10.5)
+
+## Ivan – 5 hrs
+
+* Fixed z-fighting.
+* Fixed reflections.
+* Removed player overlay issue.
+* Fixed camera clipping through levers.
+* Fixed save/load issues.
+* Added map poster cheat.
+
+## Azra – 2 hrs
+
+* Started Level 3 production.
+
+### Plan for next week
+
+* Finish Level 3.
+* Continue testing.
+
+### Screenshot
+
+![Week 10](images/week10.png)
+
+---
+
+# Week 11 (11.5 – 17.5)
+
+## Ivan – 4 hrs
+
+* Adjusted FOV.
+* Reworked material implementation.
+* Fixed crosshair color bugs.
+* Improved Levels 3 and 4.
+
+## Azra – 3 hrs
+
+* Finished building and texturing Level 3.
+
+### Plan for next week
+
+* Playtesting and balancing.
+* Gather feedback.
+
+### Screenshot
+
+![Week 11](images/week11.png)
+
+---
+
+# Week 12 (18.5 – 24.5)
+
+## Ivan – 0 hrs
+
+## Azra – 0 hrs
+
+### Plan for next week
+
+* Continue testing.
+* Collect feedback for final polish.
+
+### Screenshot
 
 
-20.3 - 22.3 :
-Ivan - ~13 hours
-Modeled the doors, painted them, animated them.
-Modeled a door frame, painted a texture for the frame & walls & floor.
-Modeled 2 types of ceilings and painted them.
-Modeled a numpad & painted it.
-Created a simple color-phasing puzzle.
-Implemented materials.
+---
 
+# Week 13 (25.5 – 31.5)
 
-# Azra - 61 hrs
+## Ivan – 0 hr
 
-### 16.3 - 19.3. - 3 hrs
-* Level 1 greybox
-* Level 1 first room mechanic implementation
+## Azra – 0 hrs
 
-### 22.3 - 23.3. - 3 hrs
-* Level 1 replaning + rebuilding
+### Plan for next week
 
-### 24.3. - 2.5 hrs
-* Interaction system minor rework, so that everything is cohesive
-* Level 1 texturing
+* Feedback implementation.
+* Bug fixing.
 
-### 25.3. - 5.5 hrs
-* Level 1 texturing
-* Posters (withing Level 1) designing and modeling
-* Level 1 testing
+### Screenshot
 
-### 26.3 - 1 hrs
-- Starting room base
-- Build with the Level 1 implemented
+---
 
-### 1.4 - 2.4 - 2 hrs
-- Added map for the maze puzzle in Level 1
-- Fixed posters and texture artifacts on walls
-- Adjusted player scale
+# Week 14 (1.6 – 7.6)
 
-### 15.4 - 1 hrs
- - Fixed missaligned walls and reflection probes
- - Added bed, toilet and sink model to the starting room
+## Ivan – 6 hrs
 
- ### 23.4. - 11.5 - 14 hrs
- - Level 2 building + texturing + testing
- - Small mechanics tweaking
- - Toggle lever logic implementation
+* Implemented most of the received feedback.
+* Fixed loading and saving issues in builds.
 
- ### 12.5 - 13.5 - 5 hrs
-- Level 3 building + texturing
+## Azra – 0 hrs
 
-### 8.6 - 14. 6 - 24 hrs
-- Levels 1-3 retoutches:
-    - lighting
-    - textures
-    - spacing
-    -inconsistencies
-- Added more props to Starting room
-- Fixed maps in maze part of Level 1 so they include the door
-- Added props/clutter to maze part of Level 1
-- Created intro and ending sequences
-- Added animations and story elements
-- Added more ambient sounds and adjusted audio based on game sections
-- Added the credits section of the game
-- Main Menu adjustments
+### Plan for next week
 
+* Final polishing pass.
+* Complete feedback fixing.
+* Add narrative and audio improvements.
+* Final testing.
+* Submission preparation.
+* Final bug fixing.
 
+### Screenshot
 
+![Week 14](images/week14.png)
+
+---
+
+# Week 15 (8.6 – 14.6)
+
+## Ivan – 1 hr
+
+* Testing, color level and crosshair adjustments.
+
+## Azra – 24 hrs
+
+* Retouched Levels 1–3:
+
+  * Improved lighting.
+  * Improved textures.
+  * Adjusted spacing.
+  * Fixed inconsistencies.
+* Added props to the starting room.
+* Fixed maze maps.
+* Added clutter and environmental details.
+* Created intro and ending sequences.
+* Added animations and story elements.
+* Added ambient sounds and adjusted audio based on game sections.
+* Added credits and main menu adjustments.
+
+### Screenshot
+
+![Week 15](images/week15.png)
