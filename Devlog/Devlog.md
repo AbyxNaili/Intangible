@@ -8,6 +8,9 @@ Began work on lever interaction.
 
 ## Azra – 0 hrs
 
+## Lilian - 0 hrs
+
+
 ### Plan for next week
 
 * Continue development of core mechanics.
@@ -31,6 +34,11 @@ Began work on lever interaction.
 * Added checkpoint system.
 * Added adjustable laser size functionality.
 
+## Azra - 0 hrs
+
+## Lilian - 0 hrs
+
+
 ### Plan for next week
 
 * Begin development of Level 1.
@@ -53,6 +61,8 @@ Began work on lever interaction.
 * Created Level 1 greybox.
 * Implemented first room mechanic.
 * Replanned and rebuilt parts of Level 1.
+
+## Lilian - 0 hrs
 
 ### Plan for next week
 
@@ -84,6 +94,9 @@ Began work on lever interaction.
 * Tested Level 1.
 * Created starting room base.
 
+## Lilian - 8 hrs
+* Level 2 greybox
+
 ### Plan for next week
 
 * Add puzzle-related assets.
@@ -110,6 +123,8 @@ Began work on lever interaction.
 * Fixed wall texture artifacts.
 * Adjusted player scale.
 
+## Lilian - 0 hrs
+
 ### Plan for next week
 
 * Integrate new mechanics into levels.
@@ -126,6 +141,9 @@ Began work on lever interaction.
 ## Ivan – 0 hrs
 
 ## Azra – 0 hrs
+
+## Lilian - 8 hrs
+* Level 3 greybox
 
 ### Plan for next week
 
@@ -157,6 +175,8 @@ Began work on lever interaction.
 * Fixed reflection probes.
 * Added bed, toilet and sink to starting room.
 
+## Lilian - 0 hrs
+
 ### Plan for next week
 
 * Begin Level 2 development.
@@ -186,6 +206,10 @@ Began work on lever interaction.
 * Began Level 2 texturing and testing.
 * Implemented toggle lever logic.
 
+## Lilian – 4 hrs
+* Level 4 greybox (unused level)
+
+
 ### Plan for next week
 
 * Continue Level 2 development.
@@ -207,6 +231,9 @@ Began work on lever interaction.
 * Continued texturing and testing.
 * Refined gameplay mechanics.
 * Improved level progression.
+
+## Lilian – 4 hrs
+* Level 4 greybox (unused level)
 
 ### Plan for next week
 
@@ -234,6 +261,8 @@ Began work on lever interaction.
 
 * Started Level 3 production.
 
+## Lilian – 0 hrs
+
 ### Plan for next week
 
 * Finish Level 3.
@@ -258,6 +287,8 @@ Began work on lever interaction.
 
 * Finished building and texturing Level 3.
 
+## Lilian – 0 hrs
+
 ### Plan for next week
 
 * Playtesting and balancing.
@@ -275,13 +306,12 @@ Began work on lever interaction.
 
 ## Azra – 0 hrs
 
+## Lilian – 0 hrs
+
 ### Plan for next week
 
 * Continue testing.
 * Collect feedback for final polish.
-
-### Screenshot
-
 
 ---
 
@@ -296,8 +326,6 @@ Began work on lever interaction.
 * Feedback implementation.
 * Bug fixing.
 
-### Screenshot
-
 ---
 
 # Week 14 (1.6 – 7.6)
@@ -308,6 +336,8 @@ Began work on lever interaction.
 * Fixed loading and saving issues in builds.
 
 ## Azra – 0 hrs
+
+## Lilian – 0 hrs
 
 ### Plan for next week
 
@@ -345,6 +375,10 @@ Began work on lever interaction.
 * Added animations and story elements.
 * Added ambient sounds and adjusted audio based on game sections.
 * Added credits and main menu adjustments.
+
+## Lilian - 4 hrs
+* Level 4 implementation (unused level)
+
 
 ### Screenshot
 
