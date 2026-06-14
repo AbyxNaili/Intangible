@@ -1,16 +1,22 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class PauseManager : MonoBehaviour
 {
     public static bool isPaused = false;
     public GameObject pauseMenuUI;
     public Vector3 StoredPosition;
+
+    [SerializeField] private PlayerRespawn playerRespawnScript;
+    [SerializeField] private PlayerInput playerInput;
+
     private void Start()
     {
         pauseMenuUI.SetActive(false);
         isPaused = false;
     }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -29,10 +35,14 @@ public class PauseManager : MonoBehaviour
     public void Resume()
     {
         pauseMenuUI.SetActive(false);
-        Time.timeScale = 1f; // Resumes game time
+        Time.timeScale = 1f;
         isPaused = false;
 
-        // Re-lock the cursor for gameplay
+        if (playerInput != null)
+        {
+            playerInput.actions.Enable();
+        }
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -40,10 +50,14 @@ public class PauseManager : MonoBehaviour
     void Pause()
     {
         pauseMenuUI.SetActive(true);
-        Time.timeScale = 0f; // Freezes game time
+        Time.timeScale = 0f;
         isPaused = true;
 
-        // Unlock the cursor
+        if (playerInput != null)
+        {
+            playerInput.actions.Disable();
+        }
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -52,25 +66,26 @@ public class PauseManager : MonoBehaviour
     {
         SaveCurrentState();
         Time.timeScale = 1f;
+        BackgroundMusicManager.Instance.FadeToMix(0.5f, 0f, 0f, 0f, 1.5f);
         SceneManager.LoadScene("Main Menu");
     }
 
     void SaveCurrentState()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null)
+        if (playerRespawnScript != null)
         {
-            if (player.TryGetComponent(out PlayerRespawn respawnScript))
-            {
-                Vector3 storedPos = respawnScript.GetCurrentCheckpoint();
-                PlayerPrefs.SetString("SavedScene", SceneManager.GetActiveScene().name);
-                PlayerPrefs.SetFloat("PlayerX", storedPos.x);
-                PlayerPrefs.SetFloat("PlayerY", storedPos.y);
-                PlayerPrefs.SetFloat("PlayerZ", storedPos.z);
-                PlayerPrefs.SetInt("HasSaveData", 1);
-                PlayerPrefs.Save();
-                Debug.Log("Game Saved via Pause Menu");
-            }
+            Vector3 storedPos = playerRespawnScript.GetCurrentCheckpoint();
+            PlayerPrefs.SetString("SavedScene", SceneManager.GetActiveScene().name);
+            PlayerPrefs.SetFloat("PlayerX", storedPos.x);
+            PlayerPrefs.SetFloat("PlayerY", storedPos.y);
+            PlayerPrefs.SetFloat("PlayerZ", storedPos.z);
+            PlayerPrefs.SetInt("HasSaveData", 1);
+            PlayerPrefs.Save();
+            Debug.Log("Game Saved via Pause Menu");
+        }
+        else
+        {
+            Debug.LogError("Save Failed: Player Respawn Script reference is missing in this scene!");
         }
     }
 }

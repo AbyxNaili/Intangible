@@ -4,15 +4,33 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
+    public static bool isNewGame = false;
+
     public Button continueButton;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private string startSceneName = "";
     [SerializeField] private GameObject precautionScreen;
-    void Start()
+
+    private void Awake()
     {
-        if (PlayerPrefs.GetInt("HasSaveData", 0) == 0)
+        RefreshContinueButton();
+    }
+    private void OnEnable()
+    {
+        RefreshContinueButton();
+    }
+
+    public void RefreshContinueButton()
+    {
+        if (continueButton != null)
         {
-            continueButton.gameObject.SetActive(false);
+            bool hasSave = PlayerPrefs.GetInt("HasSaveData", 0) == 1;
+            string savedScene = PlayerPrefs.GetString("SavedScene", "NONE");
+
+            // This will tell us EXACTLY what the build read from your computer's registry
+            Debug.Log($"[Save Check] HasSave: {hasSave} | SavedScene String: '{savedScene}'");
+
+            continueButton.gameObject.SetActive(hasSave);
         }
     }
 
@@ -27,6 +45,7 @@ public class MainMenu : MonoBehaviour
     }
     public void NewGame()
     {
+        isNewGame = true;
         PlayerPrefs.DeleteKey("HasSaveData");        
         PlayerPrefs.DeleteKey("PlayerX");
         PlayerPrefs.DeleteKey("PlayerY");
@@ -36,8 +55,10 @@ public class MainMenu : MonoBehaviour
     }
     public void ContinueGame()
     {
+        isNewGame = false;
         string sceneToLoad = PlayerPrefs.GetString("SavedScene");
         LockMouse();
+        BackgroundMusicManager.Instance.FadeToMix(0.15f, 0.02f, 0.08f, 0.1f, 4f);
         SceneManager.LoadScene(sceneToLoad);        
     }
     private void LockMouse()

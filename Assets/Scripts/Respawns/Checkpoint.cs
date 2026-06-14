@@ -13,7 +13,10 @@ public class Checkpoint : MonoBehaviour
             if (other.TryGetComponent(out PlayerRespawn respawnScript))
             {
                 respawnScript.SetNewCheckpoint(transform.parent.position); // use parent's transform, not the collider one.
-                this.enabled = false;                                                                           
+                if (TryGetComponent(out Collider myCollider))
+                {
+                    myCollider.enabled = false;
+                }
             }
         }
     }

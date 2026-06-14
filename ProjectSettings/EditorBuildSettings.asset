@@ -9,10 +9,10 @@ EditorBuildSettings:
     path: Assets/Scenes/Main Menu.unity
     guid: fd5fa8012d92bf6498e8e27ad70de944
   - enabled: 1
-    path: Assets/Scenes/Level 1.unity
+    path: Assets/Scenes/Level 1-1.unity
     guid: a7cf98e340fbb154cb924908dd27e977
   - enabled: 1
-    path: Assets/Scenes/Ivan scene.unity
+    path: Assets/Scenes/Level 1-2.unity
     guid: c344220ee2eb06640ba67ce4f296cbb5
   - enabled: 1
     path: Assets/Scenes/Level 2.unity
@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level 3.unity
     guid: bbc6724c65719334fb7f84ea3e9f73fb
+  - enabled: 1
+    path: Assets/Scenes/End Hall.unity
+    guid: 42ea28f34568a9c4a95f4552ce52c688
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

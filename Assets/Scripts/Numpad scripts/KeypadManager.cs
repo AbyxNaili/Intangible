@@ -12,27 +12,33 @@ public class KeypadManager : MonoBehaviour
     private string inputCode = "";
     [SerializeField] private TextMeshPro displayText;
     [SerializeField] private DoorController escapeDoor;
-[Header("Default Colors")]
+    [Header("Default Colors")]
     private Color originalFaceColor;
     private Color originalGlowColor;
-    
+
     [Header("Blink Settings")]
-    [SerializeField] private float blinkInterval = 0.5f;        
+    [SerializeField] private float blinkInterval = 0.5f;
     private bool _underscoreIsVisible = true;
     private Coroutine _blinkCoroutine;
 
+    [SerializeField] private Camera playerCamera;
+    private bool _isBlinking = false;
 
     private void Awake()
     {
         originalFaceColor = displayText.color;
         originalGlowColor = displayText.fontMaterial.GetColor(ShaderUtilities.ID_GlowColor);
     }
+    private bool isProcessing = false; //for animating purposes
+
     private void Start()
     {
-        StartBlinking();
-    }
+        if (playerCamera != null)
+            StartCoroutine(VisibilityMathCheckLoop());
+        else
+            Debug.Log("No camera attached to Numpad");
 
-    private bool isProcessing = false; //for animating purposes
+    }
     public void AddNumber(string number)
     {
         if (isProcessing) return;
@@ -40,11 +46,10 @@ public class KeypadManager : MonoBehaviour
         if (inputCode.Length < lengthOfCorrectCode) // limit size of input
         {
             inputCode += number; //concatenate
-            UpdateDisplay();            
+            UpdateDisplay();
         }
     }
 
-    
     public void Enter()
     {
         if (isProcessing) return;
@@ -105,7 +110,7 @@ public class KeypadManager : MonoBehaviour
             displayText.text += c;
             yield return new WaitForSeconds(0.1f);
         }
-        
+
         for (int i = 0; i < 3; i++)
         {
             displayText.color = Color.green;
@@ -118,7 +123,7 @@ public class KeypadManager : MonoBehaviour
 
         displayText.color = Color.green;
         displayText.fontMaterial.SetColor(ShaderUtilities.ID_GlowColor, Color.green);
-        
+
         this.enabled = false; // disable script since we no longer have use of it        
     }
 
@@ -152,7 +157,7 @@ public class KeypadManager : MonoBehaviour
         displayText.fontMaterial.SetColor(ShaderUtilities.ID_GlowColor, originalFaceColor);
     }
 
-    private void StartBlinking()
+    public void StartBlinking()
     {
         _underscoreIsVisible = true;
         UpdateDisplay();
@@ -162,7 +167,7 @@ public class KeypadManager : MonoBehaviour
         }
     }
 
-    private void StopBlinking()
+    public void StopBlinking()
     {
         if (_blinkCoroutine != null)
         {
@@ -180,4 +185,39 @@ public class KeypadManager : MonoBehaviour
             UpdateDisplay();
         }
     }
+
+    private IEnumerator VisibilityMathCheckLoop()
+    {
+        while (true)
+        {
+            if (playerCamera != null && !isProcessing)
+            {
+                Vector3 viewportPoint = playerCamera.WorldToViewportPoint(transform.position);
+
+                bool isOnScreen = viewportPoint.x >= 0f && viewportPoint.x <= 1f &&
+                                  viewportPoint.y >= 0f && viewportPoint.y <= 1f &&
+                                  viewportPoint.z > 0f; // z > 0 ensures it's in front of the camera, not behind it
+
+                if (isOnScreen)
+                {
+                    if (_isBlinking == false)
+                    {
+                        _isBlinking = true;
+                        StartBlinking();
+                    }
+
+                }
+                else
+                {
+                    _isBlinking = false;
+                    StopBlinking();
+                    _underscoreIsVisible = true;
+                    UpdateDisplay();
+                }
+            }
+
+            yield return new WaitForSeconds(0.1f);
+        }
+    }
+
 }
