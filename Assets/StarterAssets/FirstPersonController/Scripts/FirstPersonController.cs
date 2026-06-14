@@ -60,7 +60,7 @@ namespace StarterAssets
         public float WallCheckDistance = 100f;
         public WallCycleConfig wallConfig;
         [SerializeField] private Color defaultCrosshairColor = Color.white;
-        [SerializeField] private float crosshairScaleIncrease = 1.3f;
+        [SerializeField] private float crosshairScaleIncrease = 1.3f;        
 
         [Header("Phase Gun Settings")]
         public GameObject ProjectilePrefab;
@@ -365,7 +365,11 @@ namespace StarterAssets
             }
             Ray ray = _mainCamera.GetComponent<Camera>().ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
 
-            if (Physics.Raycast(ray, out RaycastHit hit, WallCheckDistance))
+            int playerLayerIndex = LayerMask.NameToLayer("Player");
+            int interactableLayerIndex = LayerMask.NameToLayer("Interactable");
+            int ignoreMask = ~((1 << playerLayerIndex) | (1 << interactableLayerIndex));
+
+            if (Physics.Raycast(ray, out RaycastHit hit, WallCheckDistance, ignoreMask))
             {
                 int hitLayer = hit.collider.gameObject.layer;
                 if (wallConfig.HitPhasableOrMaterialWall(hitLayer)) //hit.collider.CompareTag("Wall") condition can be added

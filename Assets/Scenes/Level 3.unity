@@ -7082,6 +7082,10 @@ PrefabInstance:
       propertyPath: pushForceDown
       value: 15
       objectReference: {fileID: 0}
+    - target: {fileID: 731599121009189352, guid: 2e8b77e0e00fa824f86919b13e07ce30, type: 3}
+      propertyPath: ejectionSpeed
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 746867206877272704, guid: 2e8b77e0e00fa824f86919b13e07ce30, type: 3}
       propertyPath: m_Layer
       value: 11
@@ -14412,6 +14416,10 @@ PrefabInstance:
       propertyPath: pushForceDown
       value: 15
       objectReference: {fileID: 0}
+    - target: {fileID: 731599121009189352, guid: 2e8b77e0e00fa824f86919b13e07ce30, type: 3}
+      propertyPath: ejectionSpeed
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 746867206877272704, guid: 2e8b77e0e00fa824f86919b13e07ce30, type: 3}
       propertyPath: m_Layer
       value: 11
@@ -20068,6 +20076,10 @@ PrefabInstance:
     - target: {fileID: 508201886461231275, guid: 2e8b77e0e00fa824f86919b13e07ce30, type: 3}
       propertyPath: pushForceDown
       value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 731599121009189352, guid: 2e8b77e0e00fa824f86919b13e07ce30, type: 3}
+      propertyPath: ejectionSpeed
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 746867206877272704, guid: 2e8b77e0e00fa824f86919b13e07ce30, type: 3}
       propertyPath: m_Layer
@@ -26317,6 +26329,10 @@ PrefabInstance:
     - target: {fileID: 508201886461231275, guid: 2e8b77e0e00fa824f86919b13e07ce30, type: 3}
       propertyPath: pushForceDown
       value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 731599121009189352, guid: 2e8b77e0e00fa824f86919b13e07ce30, type: 3}
+      propertyPath: ejectionSpeed
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 746867206877272704, guid: 2e8b77e0e00fa824f86919b13e07ce30, type: 3}
       propertyPath: m_Layer
